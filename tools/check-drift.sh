@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+# check-drift.sh — mechanical drift lint for agent-kit projects.
+#
+# Runs from anywhere inside a project that was instantiated with kit-sync.sh
+# (this file is copied to <project>/tools/agent/check-drift.sh). Four checks:
+#   1. Pointer integrity   — native configs still point at the canonical docs
+#   2. Thinness budget     — native configs haven't accreted duplicated guidance
+#   3. Kit-copy integrity  — kit-managed copies match .kit-manifest, with a
+#                            hand-edit vs kit-updated diagnosis
+#   4. Ledger/branch coherence — exp/EXP-### branches <-> open ledger entries
+#
+# Exits non-zero if any check fails. Run manually in Maintenance mode; also
+# installed as an optional pre-commit hook (skip with --no-verify — it exists
+# to be noticed, not to gate).
+
+set -u
+
+fail_count=0
+fail() {
+  echo "DRIFT: $1" >&2
+  fail_count=$((fail_count + 1))
+}
+
+# Resolve project root: prefer git, fall back to script location (tools/agent/..)
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+root="$(git rev-parse --show-toplevel 2>/dev/null || echo "$script_dir/../..")"
+root="$(cd "$root" && pwd)"
+cd "$root"
+
+sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | awk '{print $1}'
+  else
+    shasum -a 256 "$1" | awk '{print $1}'
+  fi
+}
+
+# ---------------------------------------------------------------- 1. pointers
+claude_imports=(
+  "@AGENTS.md"
+  "@docs/agent/agent-operations.md"
+  "@docs/agent/agent-context.md"
+  "@docs/agent/project-architecture.md"
+)
+if [ -f CLAUDE.md ]; then
+  for imp in "${claude_imports[@]}"; do
+    grep -qF "$imp" CLAUDE.md ||
+      fail "CLAUDE.md is missing import '$imp' — canonical content will not load into Claude Code"
+  done
+else
+  fail "CLAUDE.md not found at project root"
+fi
+
+agents_paths=(
+  "docs/agent/agent-operations.md"
+  "docs/agent/agent-context.md"
+  "docs/agent/project-architecture.md"
+)
+if [ -f AGENTS.md ]; then
+  for p in "${agents_paths[@]}"; do
+    grep -qF "$p" AGENTS.md ||
+      fail "AGENTS.md is missing required-reading path '$p' — Codex/OpenCode won't be directed to the canonical docs"
+  done
+else
+  fail "AGENTS.md not found at project root"
+fi
+
+if [ -f opencode.json ]; then
+  for p in "${agents_paths[@]}"; do
+    grep -qF "\"$p\"" opencode.json ||
+      fail "opencode.json instructions is missing '$p' — OpenCode will not load the canonical content"
+  done
+else
+  fail "opencode.json not found at project root"
+fi
+
+# ---------------------------------------------------------------- 2. thinness
+# Budgets are a tripwire, not a law. Exceeding one is the smell that guidance
+# is being duplicated into a native config instead of edited in the canonical
+# files. Fix: move content to the canonical docs — or consciously raise the
+# budget here with a comment saying why.
+agents_budget=45
+claude_budget=25
+if [ -f AGENTS.md ]; then
+  lines=$(wc -l < AGENTS.md | tr -d ' ')
+  [ "$lines" -le "$agents_budget" ] ||
+    fail "AGENTS.md is $lines lines (budget: $agents_budget). Move content to the canonical docs or consciously raise the budget in this script with a comment saying why."
+fi
+if [ -f CLAUDE.md ]; then
+  lines=$(wc -l < CLAUDE.md | tr -d ' ')
+  [ "$lines" -le "$claude_budget" ] ||
+    fail "CLAUDE.md is $lines lines (budget: $claude_budget). Move content to the canonical docs or consciously raise the budget in this script with a comment saying why."
+fi
+
+# ----------------------------------------------------- 3. kit-copy integrity
+# Manifest line format: <sha256>  <project-relpath>  <kit-relpath>
+manifest="docs/agent/.kit-manifest"
+if [ -f "$manifest" ]; then
+  kit_path="$(sed -n 's/^# kit-path: //p' "$manifest" | head -1)"
+  while read -r want_hash rel kit_rel; do
+    [ -n "$want_hash" ] || continue
+    case "$want_hash" in \#*) continue ;; esac
+    if [ ! -f "$rel" ]; then
+      fail "kit-managed file '$rel' is missing (listed in .kit-manifest) — run kit-sync.sh"
+      continue
+    fi
+    have_hash="$(sha256 "$rel")"
+    if [ "$have_hash" != "$want_hash" ]; then
+      fail "kit-managed file '$rel' does not match .kit-manifest: project copy was hand-edited (revert it, or upstream the edit to the kit and run kit-sync.sh)"
+    elif [ -n "$kit_path" ] && [ -n "$kit_rel" ] && [ -f "$kit_path/$kit_rel" ]; then
+      # Project copy matches the manifest — but has the kit moved on?
+      if [ "$(sha256 "$kit_path/$kit_rel")" != "$want_hash" ]; then
+        fail "kit-managed file '$rel' is stale: kit updated since last sync — run kit-sync.sh"
+      fi
+    fi
+  done < "$manifest"
+else
+  fail "docs/agent/.kit-manifest not found — run kit-sync.sh to (re)instantiate the kit"
+fi
+
+# ------------------------------------------------ 4. ledger/branch coherence
+ledger="docs/agent/ledgers/OPEN_EXPERIMENTS.md"
+if [ -f "$ledger" ] && git rev-parse --git-dir >/dev/null 2>&1; then
+  # Status of an EXP id as recorded in the ledger ("" if no entry).
+  exp_status() {
+    awk -v id="$1" '
+      /<!--/ { comment=1 } comment { if (/-->/) comment=0; next }
+      $0 ~ "^## \\[" id "\\]" { found=1; next }
+      found && /^\*\*|^- \*\*Status:\*\*/ && /Status:/ {
+        sub(/^.*Status:\*\*[[:space:]]*/, ""); print; exit
+      }
+      found && /^## / { exit }
+    ' "$ledger"
+  }
+
+  # Every exp/EXP-### branch (incl. worktree-checked-out) needs an open entry.
+  for branch in $(git for-each-ref --format='%(refname:short)' 'refs/heads/exp/'); do
+    id="$(echo "$branch" | grep -oE 'EXP-[0-9]+' | head -1)"
+    [ -n "$id" ] || { fail "branch '$branch' does not carry an EXP-### id (convention: exp/EXP-###-slug)"; continue; }
+    status="$(exp_status "$id")"
+    if [ -z "$status" ]; then
+      fail "branch '$branch' exists but $id has no entry in OPEN_EXPERIMENTS.md — the experiment was opened without its ledger entry"
+    else
+      case "$status" in
+        open*|deferred*) : ;;
+        *) fail "branch '$branch' exists but $id is marked '$status' in OPEN_EXPERIMENTS.md — resolved experiments should have their branches pruned" ;;
+      esac
+    fi
+  done
+
+  # Every open entry naming a Location branch needs that branch to exist.
+  while IFS=$'\t' read -r heading status_line location_line; do
+    echo "$status_line" | grep -qE 'Status:\*\*[[:space:]]*open' || continue
+    id="$(echo "$heading" | grep -oE 'EXP-[0-9]+')"
+    lb="$(echo "$location_line" | grep -oE 'exp/EXP-[0-9]+[A-Za-z0-9_-]*' | head -1)"
+    [ -n "$lb" ] || continue
+    git show-ref --verify --quiet "refs/heads/$lb" ||
+      fail "$id is open with Location branch '$lb', but that branch does not exist — resolve the entry or restore/rename the branch"
+  done < <(awk '/<!--/{c=1} c{if(/-->/)c=0; next}
+                /^## \[EXP-/{id=$0} /Status:/{s=$0} /Location:/{print id "\t" s "\t" $0}' "$ledger")
+elif [ ! -f "$ledger" ]; then
+  fail "$ledger not found — run kit-sync.sh"
+fi
+
+# -------------------------------------------------------------------- result
+if [ "$fail_count" -gt 0 ]; then
+  echo "check-drift: $fail_count issue(s) found." >&2
+  exit 1
+fi
+echo "check-drift: OK"

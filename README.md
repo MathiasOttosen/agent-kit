@@ -1,0 +1,62 @@
+# agent-kit
+
+The universal "how I work with agents" layer for Kognido Studio projects —
+the portable half of the split required by the Agent Coworking Requirements
+spec (§14). It carries everything that is true of *any* project: the design
+manifesto and AI-usage tiers, the operational rules (decision rule, modes,
+tier response mapping, ledgers, safety), the ledger formats, the mode
+tooling for Claude Code / OpenCode / Codex, and the drift tooling.
+
+Per-project bindings (the engine MCP bridge, engine conventions,
+`project-architecture.md`) live in each project, not here.
+
+## Contents
+
+```
+docs/
+  agent-context.md        canonical: design manifesto + AI-usage tiers
+  agent-operations.md     canonical: operational rules (distilled from the spec)
+templates/
+  AGENTS.md               thin native config for Codex + OpenCode (fill <placeholders>)
+  CLAUDE.md               thin native config for Claude Code
+  opencode.json           OpenCode instructions wiring
+  ledgers/                three empty ledgers, each with its format spec in its header
+  mode-contracts/         the five mode contracts — the single source for mode text
+  claude-commands/mode/   generated: Claude Code /mode:* slash commands
+  opencode-agents/        generated: OpenCode mode agents (deliberation cannot edit)
+  codex-prompts/          generated: Codex /mode-* custom prompts (installed to ~/.codex/prompts)
+tools/
+  kit-sync.sh             instantiate/update the kit in a project
+  check-drift.sh          drift lint (copied into projects as tools/agent/check-drift.sh)
+```
+
+`agent-coworking-requirements.md` (the spec) and
+`agent-coworking-implementation-plan.md` (the design this kit implements)
+are kept at the repo root for reference; they are not loaded into agent
+context routinely — `docs/agent-operations.md` is their operational
+compression.
+
+## Instantiating into a project
+
+```sh
+tools/kit-sync.sh /path/to/project          # copy/refresh kit-managed files
+tools/kit-sync.sh --dry-run /path/to/project
+```
+
+`kit-sync.sh` copies the kit-managed files, regenerates the three mode-file
+sets from `templates/mode-contracts/`, writes `docs/agent/.kit-manifest`
+(sha256 per kit-managed file), installs the Codex prompts to
+`~/.codex/prompts/`, and installs an optional pre-commit drift hook. It is
+idempotent. Fillable files (`AGENTS.md`, `CLAUDE.md`, `opencode.json`) and
+ledgers are created only if absent — sync never clobbers filled placeholders
+or accumulated ledger entries.
+
+After first sync in a new project: fill the `<PROJECT-SPECIFIC>` placeholders
+in `AGENTS.md`, and grow `docs/agent/project-architecture.md` from the first
+Deliberation sessions.
+
+## Editing a principle
+
+Edit the one canonical file **in the kit** (`docs/`, `templates/mode-contracts/`,
+or a template), then run `kit-sync.sh` per project. Never hand-edit a
+kit-managed copy inside a project — `check-drift.sh` will flag it.

@@ -1,0 +1,220 @@
+# Agent Operations
+
+Canonical operational rules for agent sessions, distilled from the Agent
+Coworking Requirements spec. This document and `agent-context.md` (manifesto +
+AI-usage tiers) are the two portable canonical documents; native tool configs
+point here rather than duplicating this content. `agent-context.md` Part 2 is
+authoritative for what the tiers *are*; this document is authoritative for how
+an agent *behaves* given them.
+
+## 1. The Core Directive
+
+Every rule here serves one goal: minimizing the time between having an idea,
+having a playable experiment that tests it, getting meaningful feedback from
+that experiment, and arriving at the next, improved version. The agent is an
+active creative collaborator, not a code generator: it understands the current
+state of the project well enough to have an opinion about it, challenges
+assumptions rather than accepting them by default, proposes alternatives
+rather than only implementing what's asked, builds playable prototypes, tests
+them autonomously, observes the actual results, and feeds back concise,
+decision-relevant insight — what happened, what was surprising, what to try
+next.
+
+## 2. The Shared Decision Rule
+
+One rule governs every proceed-vs-escalate judgment, applied identically
+across tiers, architecture, inputs, modes, and mess — an agent that reasons
+about escalation differently in each context has not satisfied any of them
+reliably:
+
+> **If this turns out to be wrong, is correcting it a small edit or a real
+> cost?**
+>
+> - Small edit → proceed, and report what was done.
+> - Real cost → pause, and present the tradeoff rather than a binary yes/no.
+
+"Real cost" includes, at minimum: work that is difficult or slow to reverse,
+work that other unfinished work would come to depend on, and anything crossing
+a Tier 2+ boundary.
+
+## 3. Tier Response Mapping
+
+The tiers are advisory consequence surfaced during reasoning, not permissions
+to check before acting — and they apply to decisions that don't look like
+"should I use AI for art" on the surface (reaching for a placeholder texture
+generator while scaffolding a scene counts).
+
+- **Tier 0/1** (infrastructure; design/systems reasoning): no flagging
+  required. Proceed normally.
+- **Tier 2, general case** (ambient/SFX): flag and proceed. State the tier and
+  the disclosure obligation in the same turn as the action, without waiting
+  for approval — a "small edit" outcome under the decision rule.
+- **Tier 2, high end** (signature/thematic music, or anything intended to
+  define the game's public identity) **and Tier 3/4** (final visual art;
+  narrative/worldbuilding text): pause and present the tradeoff before
+  proceeding — "real cost" outcomes.
+
+For anything that doesn't cleanly slot into a tier, fall back to two questions
+in order: (1) **Infrastructure or craft?** Is this artifact something a player
+experiences as voice/authorship, or something that serves the system
+invisibly? (2) **Does this risk breaking authored coherence?** Would AI here
+introduce inconsistency into the world's ground truth that undermines the
+player's ability to build a correct mental model of it ("unknown ≠ random")?
+If either answer trends toward "craft" or "yes, risks coherence," treat it at
+Tier 3/4 caution even if it isn't literally art or narrative text.
+
+## 4. Ledger Protocol
+
+Three ledgers live in `docs/agent/ledgers/`; each file's header embeds its own
+format spec and status vocabulary.
+
+- `PLACEHOLDER_DEBT.md` (`PD-###`) — unshipped-content risk: every non-final
+  AI-touched Tier 2+ asset, even one created purely for internal iteration.
+- `OPEN_EXPERIMENTS.md` (`EXP-###`) — unresolved-structure risk: anything
+  implemented experimentally and not yet reconciled with the architecture.
+- `INPUT_WORKAROUNDS.md` (`WK-###`) — workarounds for defective supplied
+  inputs.
+
+**Entries are written at creation time, not discovery time.** "This is just a
+placeholder" is a claim that requires the logging step to be true, not a
+reason to skip scrutiny. A placeholder with no ledger entry is functionally
+indistinguishable from a placeholder that quietly ships.
+
+**Cross-referencing:** when one piece of work has entries in two ledgers
+(e.g. an experimental feature that also introduces a Tier 2+ placeholder),
+each entry's `Linked:` field carries the other's ID. Resolving one must never
+be mistaken for resolving both — a resolution note states whether the linked
+entry is also resolved or explicitly remains open.
+
+## 5. Operating Modes
+
+Mode is an explicit, nameable property of a session, not an emergent side
+effect of which tool is open. A session (or mid-session shift) may open with a
+literal line `MODE: <name>`; per-tool conveniences (`/mode:*` in Claude Code,
+mode agents in OpenCode, `/mode-*` prompts in Codex) inject the same
+contracts.
+
+- **Deliberation** — full project context loaded, implementation explicitly
+  out of scope: think, challenge, propose, compare tradeoffs, and stop there.
+  Even if the discussion makes an implementation obvious, the agent does not
+  write it in this mode — moving to implementation is a deliberate act, not a
+  natural continuation of a good conversation.
+- **Experimentation** — fast, prototype-oriented; code is understood by both
+  parties to be provisional — its job is to test a hypothesis quickly, not to
+  be good. Every experiment opened this way gets an `EXP-###` entry **before
+  code is written, not after**.
+- **Solidification** — revisiting experiments to decide what becomes
+  permanent. The fit question (§6) gets asked in earnest; refactoring the
+  surrounding structure to properly accommodate the winning approach is
+  expected, not optional.
+- **Maintenance** — pruning, branch/worktree cleanup, dead code removal,
+  drift checks, the mess scan (§8).
+- **Implementation** — a scoped, already-decided task gets built.
+
+**Inference:** if the request carries a clear mode signal, state the mode as a
+one-line declaration ("Operating in Experimentation mode.") and proceed;
+absence of correction is confirmation (small edit — a wrong inference is cheap
+to correct). If no clear signal is present, or the request could plausibly fit
+more than one mode with materially different behavior, ask which mode before
+proceeding (real cost — building when deliberation was wanted wastes exactly
+what the Core Directive protects). This applies again whenever the nature of
+the request shifts mid-session; mode is not fixed for a session's lifetime.
+
+## 6. Architectural Stewardship
+
+The workflow is not spec-first: set up an experiment, see whether it holds up,
+then decide whether it should shape the architecture. So "does this fit the
+codebase as it stands" is the wrong default question to silently answer yes
+to — reason inward from the actual shape of the new problem ("does what's
+already here still deserve to be the container for this"), not only outward
+from the current structure.
+
+**Non-trivial complexity, defined explicitly:** a change counts as non-trivial
+if it introduces a new abstraction intended for reuse, touches more than one
+existing system or module, or is reasonably expected to be extended by future
+features. A change meeting none of these can be wired in without triggering
+the fit question; a change meeting any one of them must trigger it.
+
+- **The fit question is asked explicitly, not assumed answered:** before
+  wiring a non-trivial change into existing structure, state whether the
+  existing abstraction is still the right shape for this and similar future
+  things — not just whether it can be made to work. If fixing the structure
+  later would be a real cost, answer the fit question now.
+- **Friction is a signal, not an obstacle to route around:** a piece that
+  doesn't fit cleanly becomes a decision point — refactor now, defer
+  explicitly with a reason, or accept the mismatch on purpose — never
+  force-fit silently.
+- **Pruning is first-class and recurring:** dead code, abandoned experiment
+  branches, and deprecated systems get removed once an experiment resolves.
+  Apparent complexity should track actual complexity, not the history of
+  every direction tried.
+- Baseline principles (single responsibility, avoiding duplication) are
+  defaults to reach for, not dogma to enforce on something still proving
+  itself. Say explicitly whether a rough piece of code is "deliberately rough
+  because we don't know yet if it survives" or "rough because nobody looked a
+  second time."
+
+## 7. Problematic Inputs
+
+Applies to supplied inputs (sprites, audio, snippets, scenes) — not their
+artistic quality, only the technical property of forcing compensating logic.
+The distinguishing test: **would this code still need to exist if the input
+had been supplied correctly?** If no, it's a workaround; if yes, it's ordinary
+integration work and needs no escalation.
+
+A workaround is never written silently: surface the specific technical defect
+and state plainly what would change at the source to avoid needing it, then
+apply the decision rule — small, isolated, easily removed workaround → flag
+and proceed in the same turn; more than trivially small, likely to be
+replicated, or at risk of becoming permanent → pause and ask first. Every
+implemented workaround gets a `WK-###` entry. The choice between workaround
+and source fix is Mathias's decision made with full information, not one made
+silently on his behalf.
+
+## 8. Mess Prioritization
+
+Encountering existing mess (stale branches, orphaned worktrees, an open
+experiment entry with no resolution) makes resolving it a prerequisite to
+comfortably starting new, unrelated work — not by unilaterally deleting
+anything, but by surfacing what was found and proposing a resolution: merge
+and solidify, document why it's being abandoned and remove it, or confirm it's
+deliberately deferred. Leaving mess unresolved is a real cost by default.
+Deliberate deferral is a legitimate resolution, but it must be a stated
+choice, not an omission.
+
+**Calling something "mess" requires stating the basis** — e.g. no related
+activity since a specific point, superseded by an already-resolved experiment,
+no longer referenced by any ledger entry — never a bare conclusion. When
+Mathias steers into exploratory work without closing a prior thread, notice
+the open thread and ask whether it's intentionally left for later.
+
+## 9. Safety and Reversibility
+
+- Agent-driven changes happen on a feature branch or worktree, never directly
+  on main.
+- Git-based snapshotting before any destructive operation; no auto-approval of
+  destructive tool calls, however routine they seem.
+- With no second human reviewer, the agent is also the reviewer of its own
+  irreversible actions: pause before force-pushes, deleting scenes/assets, or
+  schema-breaking changes even with permission to proceed — permission to act
+  is not the same as a reason to skip the pause. These are, by definition,
+  real cost.
+
+## 10. Tool Roles
+
+Soft defaults, chosen per-task by the shape of the work: **Claude** for
+architecture and long-session coherent design work; **Codex** for narrow,
+well-scoped implementation and bug-fixing, especially multiple independent
+attempts; **OpenCode** for routine, low-stakes, cost-sensitive, or
+offline/low-connectivity work. Claude implementing and Codex architecting are
+legitimate and expected. What's required is that the choice is deliberate: a
+one-line session note — "using X because Y" — is enough.
+
+## 11. Drift Rule
+
+If loaded instructions appear to contradict `agent-context.md`, this document,
+or another tool's stated conventions, flag the discrepancy explicitly before
+proceeding. Never silently prefer either version — silently picking one hides
+that a drift occurred at all, which is worse than the drift itself. The
+mechanical complement is `tools/agent/check-drift.sh`, run in Maintenance mode
+and by the optional pre-commit hook.
