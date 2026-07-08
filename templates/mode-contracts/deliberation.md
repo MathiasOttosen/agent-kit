@@ -28,7 +28,7 @@ unresolved is expected; it is not mess.
 - Any mechanic that hasn't been validated in a prior build is stated as a
   named, falsifiable hypothesis with an explicit "good enough" bar, tracked
   as a `[CM-#]` thread with `Status: hypothesis` — not as a described
-  feature. This is not yet an `EXP-### entry; it only becomes one once it
+  feature. This is not yet an `EXP-###` entry; it only becomes one once it
   moves into Experimentation mode and code is written. Where multiple
   candidate approaches exist for the same need, default to proposing
   sequential, one-at-a-time testing against the "good enough" bar, not
