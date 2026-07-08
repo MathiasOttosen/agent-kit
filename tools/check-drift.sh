@@ -162,6 +162,13 @@ elif [ ! -f "$ledger" ]; then
   fail "$ledger not found — run kit-sync.sh"
 fi
 
+# --------------------------------------------- 4b. conceptual model existence
+# Existence-only — this ledger is a whiteboard, not a closed record, so no
+# staleness or referential-integrity checks apply to it (see the kit's
+# conceptual-model-ledger design spec).
+cm_ledger="docs/agent/ledgers/CONCEPTUAL_MODEL.md"
+[ -f "$cm_ledger" ] || fail "$cm_ledger not found — run kit-sync.sh"
+
 # -------------------------------------------------------------------- result
 if [ "$fail_count" -gt 0 ]; then
   echo "check-drift: $fail_count issue(s) found." >&2
