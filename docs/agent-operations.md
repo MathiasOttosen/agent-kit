@@ -65,7 +65,7 @@ Tier 3/4 caution even if it isn't literally art or narrative text.
 
 ## 4. Ledger Protocol
 
-Three ledgers live in `docs/agent/ledgers/`; each file's header embeds its own
+Four ledgers live in `docs/agent/ledgers/`; each file's header embeds its own
 format spec and status vocabulary.
 
 - `PLACEHOLDER_DEBT.md` (`PD-###`) — unshipped-content risk: every non-final
@@ -74,16 +74,24 @@ format spec and status vocabulary.
   implemented experimentally and not yet reconciled with the architecture.
 - `INPUT_WORKAROUNDS.md` (`WK-###`) — workarounds for defective supplied
   inputs.
+- `CONCEPTUAL_MODEL.md` (`CM-#`) — unresolved-understanding risk: conceptual
+  theses and open questions raised in Deliberation-mode dialogue, not yet
+  reconciled with concrete design or experiments. Unlike the other three,
+  this ledger is exempt from the closure expectation below: contradictions
+  and stale threads are allowed to sit here indefinitely, since it is a
+  whiteboard, not a closed record.
 
 **Entries are written at creation time, not discovery time.** "This is just a
 placeholder" is a claim that requires the logging step to be true, not a
 reason to skip scrutiny. A placeholder with no ledger entry is functionally
-indistinguishable from a placeholder that quietly ships.
+indistinguishable from a placeholder that quietly ships. (This does not apply
+to `CONCEPTUAL_MODEL.md` threads, which carry no such obligation.)
 
 **Cross-referencing:** when one piece of work has entries in two ledgers
-(e.g. an experimental feature that also introduces a Tier 2+ placeholder),
-each entry's `Linked:` field carries the other's ID. Resolving one must never
-be mistaken for resolving both — a resolution note states whether the linked
+(e.g. an experimental feature that also introduces a Tier 2+ placeholder, or
+a hypothesis promoted from a `CM-#` thread into an `EXP-###` entry), each
+entry's `Linked:` field carries the other's ID. Resolving one must never be
+mistaken for resolving both — a resolution note states whether the linked
 entry is also resolved or explicitly remains open.
 
 ## 5. Operating Modes
