@@ -120,6 +120,7 @@ fillable_src=(
   "templates/ledgers/PLACEHOLDER_DEBT.md"
   "templates/ledgers/OPEN_EXPERIMENTS.md"
   "templates/ledgers/INPUT_WORKAROUNDS.md"
+  "templates/ledgers/CONCEPTUAL_MODEL.md"
 )
 fillable_dst=(
   "AGENTS.md"
@@ -128,6 +129,7 @@ fillable_dst=(
   "docs/agent/ledgers/PLACEHOLDER_DEBT.md"
   "docs/agent/ledgers/OPEN_EXPERIMENTS.md"
   "docs/agent/ledgers/INPUT_WORKAROUNDS.md"
+  "docs/agent/ledgers/CONCEPTUAL_MODEL.md"
 )
 for i in "${!fillable_src[@]}"; do
   src="$kit/${fillable_src[$i]}"; dst="$project/${fillable_dst[$i]}"
