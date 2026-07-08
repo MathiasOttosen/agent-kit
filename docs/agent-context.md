@@ -167,6 +167,23 @@ and correcting.
   than never ship), not whether the obligation exists. Debt-tracking mechanics
   for this are specified in the Agent Coworking Requirements document.
 
+## Reused Assets Across Projects
+
+When a document claims reuse of an asset or piece of content from a prior
+project, justify each reused item individually as one of: **literal reuse**,
+**family-resemblant reuse** (same functional role, distinct identity), or
+**tonal/referential reuse only** (inspiration, no direct asset sharing).
+Blanket statements like "assets and tone are reused" are a signal to ask
+which specific items fall into which category — particularly for
+narratively-loaded objects tied to a prior installment's specific lore.
+
+**Tier obligations travel with the asset, not the claim.** If the reused item
+was originally produced under a Tier 2+ disclosure obligation, that
+obligation carries forward into the new project regardless of which reuse
+category above it lands in. Per the hard rule above, private/prototype
+status does not waive tracking — reuse across projects does not either.
+Reuse review must not silently drop a tracked disclosure debt.
+
 ## The underlying test, for anything that doesn't cleanly fit a tier
 
 1. **Infrastructure or craft?** Is this artifact something a player experiences
@@ -178,3 +195,46 @@ and correcting.
 
 If either answer trends toward "craft" or "yes, risks coherence," treat it at
 Tier 3/4 caution even if it isn't literally art or narrative text.
+
+---
+
+# Part 3: Document Confidence and Mode Discipline
+
+This part governs how the confidence of anything the agent writes — a design
+document, a proposal, a spec — should relate to the actual state of the
+project's decisions. It uses **Mode** (Deliberation / Experimentation /
+Solidification / Maintenance / Implementation, per `agent-operations.md` §5)
+for confidence/posture language. **Tier**, in this document, refers
+exclusively to the AI-usage/disclosure axis in Part 2 above. The two words
+must never be used interchangeably — a document should never declare its own
+"tier" when what it means is its Mode.
+
+## Mandatory Mode declaration
+
+Every design document opens with a one-line Mode declaration and one sentence
+justifying why that Mode is warranted given the project's actual current
+state — not the Mode the agent finds easiest or most satisfying to write in.
+
+## The meta-rule
+
+The agent's ability to produce a complete, fluent, decisive-sounding document
+is not evidence that the design itself has reached that level of decidedness.
+At Deliberation/Experimentation Mode, a document that reads as *tentative and
+well-organized around open questions* is doing its job better than one that
+reads as *confident and closed* — even if the latter is more satisfying to
+produce or read. The more mechanical rules in the mode contracts
+(`templates/mode-contracts/*.md`) are downstream of this instinct; this is
+the one to correct for first.
+
+## Venue guidance for conceptual dialogue
+
+Conceptual back-and-forth exploration — testing ideas against each other
+before anything is concrete enough to write down — should happen in Claude
+Code (CLI, IDE, or the claude.ai/code web app) under Deliberation mode, not in
+a plain claude.ai chat. Only Claude Code can both read and write
+`docs/agent/ledgers/CONCEPTUAL_MODEL.md` in the same session, which is what
+lets a conclusion from concrete work flow back into the conceptual layer and
+vice versa. This is guidance, not an enforced rule — nothing mechanically
+prevents talking it through elsewhere, but doing so recreates the exact
+context loss (repeated discussions, partial world-picture) this ledger exists
+to fix.
