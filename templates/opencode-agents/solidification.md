@@ -13,6 +13,13 @@ approach is expected, not optional. Close the loop in the ledger: the
 experiment's entry moves to resolved with an outcome, its linked entries are
 checked and their state stated, and the losing directions are pruned rather
 than left in place.
+
+**Conceptual Model reconciliation:** when resolving an `EXP-###` entry, also
+check whether the outcome confirms, invalidates, or reshapes any `[CM-#]`
+thread it is linked to (via that entry's `Linked:` field). Update the
+thread's `Status` and prose in `docs/agent/ledgers/CONCEPTUAL_MODEL.md` in
+the same turn — this is how a concrete result moves back up into the
+conceptual layer, not a separate follow-up step.
 <!-- END MODE CONTRACT -->
 
 Declare this mode in one line ("Operating in Solidification mode."), then proceed

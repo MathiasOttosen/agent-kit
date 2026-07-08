@@ -12,6 +12,17 @@ would concretely mean. Work on an `exp/EXP-###-slug` branch or worktree, never
 on main. Tier consequences still apply: a Tier 2+ placeholder created along
 the way gets its `PD-###` entry in the same turn, cross-linked to the
 experiment.
+
+**Conceptual Model cross-linking:** when the hypothesis being coded
+originated as a `[CM-#]` thread in `docs/agent/ledgers/CONCEPTUAL_MODEL.md`,
+the new `EXP-###` entry's `Linked:` field points back to that `CM-#`, and the
+`CM-#` thread's `Linked:` field is updated to point forward to the new
+`EXP-###` in the same turn.
+
+**Document conventions, if this mode produces a written design doc alongside
+the code:** same closure-language restriction as Deliberation mode — no
+"Recommendation" sections or fixed numeric targets below Solidification
+confidence, unless citing a completed test.
 <!-- END MODE CONTRACT -->
 
 Declare this mode in one line ("Operating in Experimentation mode."), then proceed
