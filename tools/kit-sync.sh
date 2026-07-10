@@ -13,6 +13,12 @@
 #   3. Fillable/accumulating files (created only if absent — never clobbers
 #      filled placeholders or ledger entries):
 #        AGENTS.md, CLAUDE.md, opencode.json, docs/agent/ledgers/*.md
+#      Exception: CLAUDE.md's <!-- BEGIN SUPERPOWERS PRECEDENCE --> block is
+#      kit-managed like the mode contracts above — refreshed in place on
+#      every sync if the block is already present; everything else in an
+#      existing CLAUDE.md is left untouched. New projects get the block for
+#      free (it ships inside templates/CLAUDE.md); projects instantiated
+#      before this existed need a one-time manual backfill.
 #   4. Writes docs/agent/.kit-manifest (sha256 per kit-managed file) so
 #      check-drift.sh can distinguish hand-edits from kit updates.
 #   5. Installs Codex mode prompts to ~/.codex/prompts/ (per-machine).
@@ -144,6 +150,51 @@ for i in "${!fillable_src[@]}"; do
     cp "$src" "$dst"
   fi
 done
+
+# --------------------------------------------- 3b. superpowers precedence block
+# templates/CLAUDE.md carries a SUPERPOWERS PRECEDENCE marker block that is
+# kit-managed even though CLAUDE.md itself is fillable (see §3 above): it
+# establishes agent-kit Mode precedence over the Claude-Code-only superpowers
+# plugin's auto-invoke behavior, and needs to track kit edits the same way
+# the mode-contract fragments do — without disturbing anything else in a
+# project's already-created CLAUDE.md. Only fires if the destination already
+# has the markers; a CLAUDE.md instantiated before this feature existed needs
+# a one-time manual backfill first.
+extract_block() { # extract_block <source-file> <marker>
+  awk -v marker="$2" '
+    $0 ~ ("<!-- BEGIN " marker) { f=1; next }
+    $0 ~ ("<!-- END " marker) { f=0 }
+    f { print }
+  ' "$1"
+}
+splice_block() { # splice_block <generated-file> <fragment-file> <marker> <label>
+  local file="$1" frag="$2" marker="$3" label="$4" tmp
+  tmp="$(mktemp)"
+  awk -v frag="$frag" -v marker="$marker" '
+    $0 ~ ("<!-- BEGIN " marker) {
+      print
+      while ((getline line < frag) > 0) print line
+      close(frag); skipping=1; next
+    }
+    $0 ~ ("<!-- END " marker) { skipping=0 }
+    !skipping { print }
+  ' "$file" > "$tmp"
+  if ! cmp -s "$tmp" "$file"; then
+    if [ "$dry_run" -eq 1 ]; then
+      note "regen   $label"
+    else
+      mv "$tmp" "$file"; return
+    fi
+  fi
+  rm -f "$tmp"
+}
+cc_dst="$project/CLAUDE.md"
+if [ -f "$cc_dst" ] && grep -q "<!-- BEGIN SUPERPOWERS PRECEDENCE" "$cc_dst"; then
+  cc_frag="$(mktemp)"
+  extract_block "$kit/templates/CLAUDE.md" "SUPERPOWERS PRECEDENCE" > "$cc_frag"
+  splice_block "$cc_dst" "$cc_frag" "SUPERPOWERS PRECEDENCE" "CLAUDE.md (superpowers precedence block)"
+  rm -f "$cc_frag"
+fi
 
 # ---------------------------------------------------------------- 4. manifest
 # Line format: <sha256>  <project-relpath>  <kit-relpath>

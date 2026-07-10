@@ -92,6 +92,15 @@ if [ -f CLAUDE.md ]; then
     fail "CLAUDE.md is $lines lines (budget: $claude_budget). Move content to the canonical docs or consciously raise the budget in this script with a comment saying why."
 fi
 
+# ------------------------------------------ 2b. superpowers precedence marker
+# Existence-only — CLAUDE.md is fillable and this block is a narrow kit-
+# managed exception within it (see kit-sync.sh step 3b); full staleness
+# tracking isn't worth the manifest-format change it would require.
+if [ -f CLAUDE.md ]; then
+  grep -q "<!-- BEGIN SUPERPOWERS PRECEDENCE" CLAUDE.md ||
+    fail "CLAUDE.md is missing the SUPERPOWERS PRECEDENCE block — run kit-sync.sh, or if this project predates the feature, backfill it manually first"
+fi
+
 # ----------------------------------------------------- 3. kit-copy integrity
 # Manifest line format: <sha256>  <project-relpath>  <kit-relpath>
 manifest="docs/agent/.kit-manifest"

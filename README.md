@@ -49,7 +49,9 @@ sets from `templates/mode-contracts/`, writes `docs/agent/.kit-manifest`
 `~/.codex/prompts/`, and installs an optional pre-commit drift hook. It is
 idempotent. Fillable files (`AGENTS.md`, `CLAUDE.md`, `opencode.json`) and
 ledgers are created only if absent — sync never clobbers filled placeholders
-or accumulated ledger entries.
+or accumulated ledger entries. (Exception: `CLAUDE.md`'s `SUPERPOWERS
+PRECEDENCE` marker block is kept in sync like the mode contracts, without
+touching the rest of the file.)
 
 After first sync in a new project: fill the `<PROJECT-SPECIFIC>` placeholders
 in `AGENTS.md`, and grow `docs/agent/project-architecture.md` from the first

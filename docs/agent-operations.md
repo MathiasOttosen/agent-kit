@@ -102,6 +102,12 @@ literal line `MODE: <name>`; per-tool conveniences (`/mode:*` in Claude Code,
 mode agents in OpenCode, `/mode-*` prompts in Codex) inject the same
 contracts.
 
+Where a tool layers its own externally-injected process guidance on top of
+this (a plugin's auto-invoked workflow, for instance), an active Mode
+declaration takes precedence over it; the tool-specific mechanics for that
+live in that tool's own native config section, not here (see Claude Code's
+`CLAUDE.md` for the current example).
+
 - **Deliberation** — full project context loaded, implementation explicitly
   out of scope: think, challenge, propose, compare tradeoffs, and stop there.
   Even if the discussion makes an implementation obvious, the agent does not
