@@ -1,6 +1,7 @@
 @AGENTS.md
 @docs/agent/agent-operations.md
 @docs/agent/agent-context.md
+@docs/agent/design-context.md
 @docs/agent/project-architecture.md
 
 # Claude Code specifics
