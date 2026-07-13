@@ -2,10 +2,10 @@
 
 The universal "how I work with agents" layer for Kognido Studio projects —
 the portable half of the split required by the Agent Coworking Requirements
-spec (§14). It carries everything that is true of *any* project: the design
-manifesto and AI-usage tiers, the operational rules (decision rule, modes,
-tier response mapping, ledgers, safety), the ledger formats, the mode
-tooling for Claude Code / OpenCode / Codex, and the drift tooling.
+spec (§14). It carries everything that is true of *any* project: the AI-usage
+tier taxonomy, operational rules (decision rule, modes, policy consultation,
+ledgers, safety), ledger formats, mode tooling for Claude Code / OpenCode /
+Codex, and drift tooling.
 
 Per-project bindings (the engine MCP bridge, engine conventions,
 `project-architecture.md`) live in each project, not here.
@@ -14,11 +14,12 @@ Per-project bindings (the engine MCP bridge, engine conventions,
 
 ```
 docs/
-  agent-context.md        canonical: design manifesto + AI-usage tiers
+  agent-context.md        canonical: AI-usage tiers + mode discipline
   agent-operations.md     canonical: operational rules (distilled from the spec)
 templates/
   AGENTS.md               thin native config for Codex + OpenCode (fill <placeholders>)
   CLAUDE.md               thin native config for Claude Code
+  design-context.md       thin per-project design-philosophy + AI-policy template (fill <placeholders>)
   opencode.json           OpenCode instructions wiring
   ledgers/                three empty ledgers, each with its format spec in its header
   mode-contracts/         the five mode contracts — the single source for mode text
@@ -47,15 +48,15 @@ tools/kit-sync.sh --dry-run /path/to/project
 sets from `templates/mode-contracts/`, writes `docs/agent/.kit-manifest`
 (sha256 per kit-managed file), installs the Codex prompts to
 `~/.codex/prompts/`, and installs an optional pre-commit drift hook. It is
-idempotent. Fillable files (`AGENTS.md`, `CLAUDE.md`, `opencode.json`) and
-ledgers are created only if absent — sync never clobbers filled placeholders
-or accumulated ledger entries. (Exception: `CLAUDE.md`'s `SUPERPOWERS
+idempotent. Fillable files (`AGENTS.md`, `CLAUDE.md`, `opencode.json`,
+`docs/agent/design-context.md`) and ledgers are created only if absent — sync
+never clobbers filled placeholders or accumulated ledger entries. (Exception: `CLAUDE.md`'s `SUPERPOWERS
 PRECEDENCE` marker block is kept in sync like the mode contracts, without
 touching the rest of the file.)
 
 After first sync in a new project: fill the `<PROJECT-SPECIFIC>` placeholders
-in `AGENTS.md`, and grow `docs/agent/project-architecture.md` from the first
-Deliberation sessions.
+in `AGENTS.md` and `docs/agent/design-context.md`, and grow
+`docs/agent/project-architecture.md` from the first Deliberation sessions.
 
 ## Editing a principle
 
