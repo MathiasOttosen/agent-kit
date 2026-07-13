@@ -12,7 +12,8 @@
 #        tools/agent/check-drift.sh
 #   3. Fillable/accumulating files (created only if absent — never clobbers
 #      filled placeholders or ledger entries):
-#        AGENTS.md, CLAUDE.md, opencode.json, docs/agent/ledgers/*.md
+#        AGENTS.md, CLAUDE.md, opencode.json, docs/agent/design-context.md,
+#        docs/agent/ledgers/*.md
 #      Exception: CLAUDE.md's <!-- BEGIN SUPERPOWERS PRECEDENCE --> block is
 #      kit-managed like the mode contracts above — refreshed in place on
 #      every sync if the block is already present; everything else in an
@@ -123,6 +124,7 @@ fillable_src=(
   "templates/AGENTS.md"
   "templates/CLAUDE.md"
   "templates/opencode.json"
+  "templates/design-context.md"
   "templates/ledgers/PLACEHOLDER_DEBT.md"
   "templates/ledgers/OPEN_EXPERIMENTS.md"
   "templates/ledgers/INPUT_WORKAROUNDS.md"
@@ -132,6 +134,7 @@ fillable_dst=(
   "AGENTS.md"
   "CLAUDE.md"
   "opencode.json"
+  "docs/agent/design-context.md"
   "docs/agent/ledgers/PLACEHOLDER_DEBT.md"
   "docs/agent/ledgers/OPEN_EXPERIMENTS.md"
   "docs/agent/ledgers/INPUT_WORKAROUNDS.md"
