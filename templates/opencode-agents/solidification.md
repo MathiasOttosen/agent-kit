@@ -20,6 +20,14 @@ thread it is linked to (via that entry's `Linked:` field). Update the
 thread's `Status` and prose in `docs/agent/ledgers/CONCEPTUAL_MODEL.md` in
 the same turn — this is how a concrete result moves back up into the
 conceptual layer, not a separate follow-up step.
+
+**Asset gate reconciliation:** when resolving an `EXP-###` entry, also check
+every `AS-###` entry it is linked to. State explicitly whether each survives
+into the permanent shape, goes `stale — pending re-review` (its recorded
+context changed), or is `superseded` by a later asset — in the same turn,
+not a follow-up. This does not grant the agent authority to set an
+experiential verdict; it only requires stating which lifecycle transition
+the asset now needs.
 <!-- END MODE CONTRACT -->
 
 Declare this mode in one line ("Operating in Solidification mode."), then proceed

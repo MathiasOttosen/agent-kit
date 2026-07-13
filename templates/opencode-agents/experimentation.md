@@ -10,9 +10,9 @@ hypothesis quickly, not to be good. Every experiment opened in this mode gets
 an `EXP-###` entry in `docs/agent/ledgers/OPEN_EXPERIMENTS.md` **before code
 is written, not after**, with the hypothesis and what "solidify" and "discard"
 would concretely mean. Work on an `exp/EXP-###-slug` branch or worktree, never
-on main. Tier consequences still apply: a Tier 2+ placeholder created along
-the way gets its `PD-###` entry in the same turn, cross-linked to the
-experiment.
+on main. Tier consequences still apply: any asset generated along the
+way — AI-touched or not — gets its `AS-###` candidate entry with provenance
+in the same turn, cross-linked to the experiment.
 
 **Conceptual Model cross-linking:** when the hypothesis being coded
 originated as a `[CM-#]` thread in `docs/agent/ledgers/CONCEPTUAL_MODEL.md`,
