@@ -21,9 +21,11 @@ Three options, stated explicitly rather than defaulted into:
   develops. Copying is not committing to keep it identical.
 - **Point at a series-level doc** — if this project shares a philosophy
   with an existing series (e.g. a sequel), state that here and point at the
-  shared document rather than duplicating it — see the roadmap's
-  Sequencing note on series-level design context for the open question this
-  still carries.
+  shared document rather than duplicating it. Whether a series' shared
+  document should be one file both projects point at, or each project keeps
+  its own copy, is still an open call with no established kit convention —
+  make a deliberate choice and record the reasoning here rather than
+  defaulting silently.
 
 ## 2. AI-Usage Response Mapping
 

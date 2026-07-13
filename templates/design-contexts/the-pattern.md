@@ -11,7 +11,11 @@ Runes of the Claimants shares this same philosophy.
 `docs/agent/inception-checklist.md`), copy this file's section content over
 `docs/agent/design-context.md`'s placeholders. This is a copy, not a link —
 diverge freely afterward; nothing here stays synced to this file or to
-The Pattern's own project once copied.
+The Pattern's own project once copied. Copying the Design Philosophy
+verbatim is expected — it's prose, not a decision. The AI-Usage Response
+Mapping and Disclosure Stance sections below are not: per the checklist's
+steps 2 and 3, restate them deliberately for the new project even if they
+end up identical, rather than treating the copy itself as the decision.
 
 ---
 

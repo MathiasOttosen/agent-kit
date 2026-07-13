@@ -42,8 +42,8 @@ response mapping (see §3).
 
 Tiers are advisory consequence surfaced during reasoning, not permissions to
 check before acting. What response a tier carries — no flagging, flag-and-
-proceed, or pause-and-present-tradeoff — is not fixed by this document. It is
-declared per project (or project series) in that project's
+proceed, pause-and-present-tradeoff, or avoid entirely — is not fixed by
+this document. It is declared per project (or project series) in that project's
 `docs/agent/design-context.md`, consulted alongside the rest of project
 context at session start. This kit stays opinionated about the *mechanism*
 for consulting and acting on that mapping; it has deliberately stopped being
