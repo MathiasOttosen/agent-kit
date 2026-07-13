@@ -13,8 +13,8 @@
 #   3. Fillable/accumulating files (created only if absent — never clobbers
 #      filled placeholders or ledger entries):
 #        AGENTS.md, CLAUDE.md, opencode.json, docs/agent/design-context.md,
-#        docs/agent/ensembles.md, docs/agent/reviews/README.md,
-#        docs/agent/ledgers/*.md
+#        docs/agent/ensembles.md, docs/agent/instruments.md,
+#        docs/agent/reviews/README.md, docs/agent/ledgers/*.md
 #      Exception: CLAUDE.md's <!-- BEGIN SUPERPOWERS PRECEDENCE --> block is
 #      kit-managed like the mode contracts above — refreshed in place on
 #      every sync if the block is already present; everything else in an
@@ -127,6 +127,7 @@ fillable_src=(
   "templates/opencode.json"
   "templates/design-context.md"
   "templates/ensembles.md"
+  "templates/instruments.md"
   "templates/reviews/README.md"
   "templates/ledgers/ASSET_LEDGER.md"
   "templates/ledgers/OPEN_EXPERIMENTS.md"
@@ -139,6 +140,7 @@ fillable_dst=(
   "opencode.json"
   "docs/agent/design-context.md"
   "docs/agent/ensembles.md"
+  "docs/agent/instruments.md"
   "docs/agent/reviews/README.md"
   "docs/agent/ledgers/ASSET_LEDGER.md"
   "docs/agent/ledgers/OPEN_EXPERIMENTS.md"
