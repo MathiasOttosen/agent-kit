@@ -1,6 +1,6 @@
 # Asset Gate Foundation — Ledger, Lifecycle, Ensembles & Review Sessions Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build the kit-layer mechanism for the asset quality gate: a new
 `ASSET_LEDGER.md` ledger (`AS-###`) with the gate's candidate/accepted/
@@ -77,7 +77,7 @@ spec, the spec wins — stop and flag rather than silently picking one.
   / `## Resolved` (Tasks 6 and 7 depend on this path and these two section
   headers; no other task depends on the file's prose).
 
-- [ ] **Step 1: Confirm the file does not yet exist**
+- [x] **Step 1: Confirm the file does not yet exist**
 
 Run:
 ```bash
@@ -86,7 +86,7 @@ test -f templates/ledgers/ASSET_LEDGER.md && echo "UNEXPECTED-PASS" || echo "EXP
 ```
 Expected: `EXPECTED-FAIL: file does not exist yet`.
 
-- [ ] **Step 2: Create the ledger template**
+- [x] **Step 2: Create the ledger template**
 
 Create `templates/ledgers/ASSET_LEDGER.md`:
 
@@ -191,7 +191,7 @@ Example entry:
 ## Resolved
 ```
 
-- [ ] **Step 3: Confirm the file now exists with the required structure**
+- [x] **Step 3: Confirm the file now exists with the required structure**
 
 Run:
 ```bash
@@ -209,7 +209,7 @@ file exists
 ```
 (no `MISSING:` lines).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add templates/ledgers/ASSET_LEDGER.md
@@ -229,7 +229,7 @@ git commit -m "feat: add ASSET_LEDGER.md template with gate lifecycle and verifi
   (non-padded), and section header `## Ensembles` (Tasks 6 and 7 depend on
   this path and that section header).
 
-- [ ] **Step 1: Confirm the file does not yet exist**
+- [x] **Step 1: Confirm the file does not yet exist**
 
 Run:
 ```bash
@@ -238,7 +238,7 @@ test -f templates/ensembles.md && echo "UNEXPECTED-PASS" || echo "EXPECTED-FAIL:
 ```
 Expected: `EXPECTED-FAIL: file does not exist yet`.
 
-- [ ] **Step 2: Create the registry template**
+- [x] **Step 2: Create the registry template**
 
 Create `templates/ensembles.md`:
 
@@ -291,7 +291,7 @@ Example entry:
 ## Ensembles
 ```
 
-- [ ] **Step 3: Confirm the file now exists with the required structure**
+- [x] **Step 3: Confirm the file now exists with the required structure**
 
 Run:
 ```bash
@@ -307,7 +307,7 @@ file exists
 ```
 (no `MISSING:` lines).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add templates/ensembles.md
@@ -329,7 +329,7 @@ git commit -m "feat: add ensembles.md registry template"
   notes (`YYYY-MM-DD-<slug>.md`) are dropped in beside it during actual
   sessions, outside this plan's scope.
 
-- [ ] **Step 1: Confirm the file does not yet exist**
+- [x] **Step 1: Confirm the file does not yet exist**
 
 Run:
 ```bash
@@ -338,7 +338,7 @@ test -f templates/reviews/README.md && echo "UNEXPECTED-PASS" || echo "EXPECTED-
 ```
 Expected: `EXPECTED-FAIL: file does not exist yet`.
 
-- [ ] **Step 2: Create the directory landmark file**
+- [x] **Step 2: Create the directory landmark file**
 
 Create `templates/reviews/README.md`:
 
@@ -357,7 +357,7 @@ what composition/build state, and the verdict issued for each asset in view
 issued it, by this directory's relative file path.
 ```
 
-- [ ] **Step 3: Confirm the file now exists**
+- [x] **Step 3: Confirm the file now exists**
 
 Run:
 ```bash
@@ -371,7 +371,7 @@ file exists
 ```
 (no `MISSING:` lines).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add templates/reviews/README.md
@@ -395,7 +395,7 @@ git commit -m "feat: add reviews/ directory landmark for review-session notes"
   the string `docs/agent/reviews/` (referenced only descriptively by later
   tasks, not grepped).
 
-- [ ] **Step 1: Write the verification script and confirm it fails against current content**
+- [x] **Step 1: Write the verification script and confirm it fails against current content**
 
 Run:
 ```bash
@@ -415,7 +415,7 @@ echo "UNEXPECTED-PASS"
 ```
 Expected: `EXPECTED-FAIL: old ledger bullet still present, new one absent` (exit 1).
 
-- [ ] **Step 2: Replace the `## 4. Ledger Protocol` section in full**
+- [x] **Step 2: Replace the `## 4. Ledger Protocol` section in full**
 
 Replace lines 72-101 (from `## 4. Ledger Protocol` through the paragraph
 ending `...entry is also resolved or explicitly remains open.`, i.e.
@@ -480,7 +480,7 @@ added or changed asset accrues to the next session rather than demanding an
 immediate review.
 ```
 
-- [ ] **Step 3: Re-run the verification script**
+- [x] **Step 3: Re-run the verification script**
 
 Run: the same script from Step 1.
 Expected:
@@ -494,7 +494,7 @@ grep -q "^## 5. Operating Modes" docs/agent-operations.md || echo "FAIL: section
 ```
 Expected: no output (both checks pass silently).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add docs/agent-operations.md
@@ -521,7 +521,7 @@ git commit -m "docs: document the asset gate, ensembles, and review sessions in 
 - Produces: nothing consumed by later tasks in this plan — this task is
   independent of Tasks 6-7's tooling wiring.
 
-- [ ] **Step 1: Write the verification script and confirm it fails against current content**
+- [x] **Step 1: Write the verification script and confirm it fails against current content**
 
 Run:
 ```bash
@@ -535,7 +535,7 @@ exit 1
 ```
 Expected: `EXPECTED-FAIL: new solidification.md paragraph not present yet` (exit 1).
 
-- [ ] **Step 2: Edit `templates/mode-contracts/experimentation.md`**
+- [x] **Step 2: Edit `templates/mode-contracts/experimentation.md`**
 
 Replace:
 ```markdown
@@ -550,7 +550,7 @@ way — AI-touched or not — gets its `AS-###` candidate entry with provenance
 in the same turn, cross-linked to the experiment.
 ```
 
-- [ ] **Step 3: Append a new paragraph to `templates/mode-contracts/solidification.md`**
+- [x] **Step 3: Append a new paragraph to `templates/mode-contracts/solidification.md`**
 
 After the existing `**Conceptual Model reconciliation:**` paragraph, append:
 
@@ -565,7 +565,7 @@ experiential verdict; it only requires stating which lifecycle transition
 the asset now needs.
 ```
 
-- [ ] **Step 4: Confirm the fragment edits landed**
+- [x] **Step 4: Confirm the fragment edits landed**
 
 Run:
 ```bash
@@ -576,7 +576,7 @@ grep -q "Asset gate reconciliation" templates/mode-contracts/solidification.md |
 ```
 Expected: no output (all three checks pass silently).
 
-- [ ] **Step 5: Run a real sync against a scratch project to trigger fragment regeneration**
+- [x] **Step 5: Run a real sync against a scratch project to trigger fragment regeneration**
 
 `kit-sync.sh`'s step 1 splices each `templates/mode-contracts/*.md` fragment
 into the three per-tool generated files **inside the kit repo itself**
@@ -594,7 +594,7 @@ tools/kit-sync.sh /tmp/agent-kit-modecontract-scratch
 ```
 Expected: `kit-sync: done → /tmp/agent-kit-modecontract-scratch`.
 
-- [ ] **Step 6: Confirm all six per-tool generated files picked up both edits**
+- [x] **Step 6: Confirm all six per-tool generated files picked up both edits**
 
 Run:
 ```bash
@@ -610,7 +610,7 @@ rm -rf /tmp/agent-kit-modecontract-scratch
 ```
 Expected: no output (no `MISSING` or `OLD TEXT` lines).
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add templates/mode-contracts/experimentation.md templates/mode-contracts/solidification.md \
@@ -636,7 +636,7 @@ git commit -m "feat: wire AS-### asset gate references into experimentation and 
   `docs/agent/ledgers/PLACEHOLDER_DEBT.md` for a *new* project — Task 7
   exercises all of this.
 
-- [ ] **Step 1: Set up a scratch fixture and confirm the dry run doesn't mention the new files yet**
+- [x] **Step 1: Set up a scratch fixture and confirm the dry run doesn't mention the new files yet**
 
 Run:
 ```bash
@@ -647,7 +647,7 @@ tools/kit-sync.sh --dry-run /tmp/agent-kit-gate-fixture | grep -iE "asset_ledger
 ```
 Expected: `EXPECTED-FAIL: new files not in dry-run output yet`.
 
-- [ ] **Step 2: Update the header comment's step-3 file list**
+- [x] **Step 2: Update the header comment's step-3 file list**
 
 Replace:
 ```bash
@@ -665,7 +665,7 @@ with:
 #        docs/agent/ledgers/*.md
 ```
 
-- [ ] **Step 3: Replace `PLACEHOLDER_DEBT.md` with the three new entries in the fillable arrays**
+- [x] **Step 3: Replace `PLACEHOLDER_DEBT.md` with the three new entries in the fillable arrays**
 
 Current:
 ```bash
@@ -723,7 +723,7 @@ fillable_dst=(
 only removed from this array, per this plan's "No unilateral deletion"
 constraint.)
 
-- [ ] **Step 4: Re-run the dry run against the same fixture**
+- [x] **Step 4: Re-run the dry run against the same fixture**
 
 Run:
 ```bash
@@ -740,7 +740,7 @@ create  docs/agent/ledgers/ASSET_LEDGER.md (fill <placeholders> after sync)
 (exact order may vary; the `placeholder_debt` grep must print nothing beyond
 its own "FAIL" echo not firing — i.e. no output from that line at all).
 
-- [ ] **Step 5: Run a real sync and confirm all three files land with matching content**
+- [x] **Step 5: Run a real sync and confirm all three files land with matching content**
 
 Run:
 ```bash
@@ -758,7 +758,7 @@ MATCH: ensembles.md
 MATCH: reviews/README.md
 ```
 
-- [ ] **Step 6: Confirm sync never overwrites an already-filled file**
+- [x] **Step 6: Confirm sync never overwrites an already-filled file**
 
 Run:
 ```bash
@@ -773,7 +773,7 @@ kit-sync: done → /tmp/agent-kit-gate-fixture
 # Hand-filled content, must survive
 ```
 
-- [ ] **Step 7: Clean up and commit**
+- [x] **Step 7: Clean up and commit**
 
 ```bash
 rm -rf /tmp/agent-kit-gate-fixture
@@ -802,7 +802,7 @@ git commit -m "feat: scaffold ASSET_LEDGER.md, ensembles.md, and reviews/README.
   note, or when the cited review note file doesn't exist — exercised in
   Task 8.
 
-- [ ] **Step 1: Confirm the script is valid bash before editing**
+- [x] **Step 1: Confirm the script is valid bash before editing**
 
 Run:
 ```bash
@@ -811,7 +811,7 @@ bash -n tools/check-drift.sh && echo "syntax OK"
 ```
 Expected: `syntax OK`.
 
-- [ ] **Step 2: Insert the new checks after the `4b` block**
+- [x] **Step 2: Insert the new checks after the `4b` block**
 
 Immediately after:
 ```bash
@@ -882,7 +882,7 @@ ensembles="docs/agent/ensembles.md"
 [ -f "$ensembles" ] || fail "$ensembles not found — run kit-sync.sh"
 ```
 
-- [ ] **Step 3: Confirm syntax after the edit**
+- [x] **Step 3: Confirm syntax after the edit**
 
 Run:
 ```bash
@@ -891,7 +891,7 @@ bash -n tools/check-drift.sh && echo "syntax OK"
 ```
 Expected: `syntax OK`.
 
-- [ ] **Step 4: Build a fixture and confirm the new checks fire on missing files**
+- [x] **Step 4: Build a fixture and confirm the new checks fire on missing files**
 
 Run:
 ```bash
@@ -912,7 +912,7 @@ DRIFT: docs/agent/ensembles.md not found — run kit-sync.sh
 ```
 and a non-zero exit.
 
-- [ ] **Step 5: Restore the files, then confirm the asset-path check fires**
+- [x] **Step 5: Restore the files, then confirm the asset-path check fires**
 
 Run:
 ```bash
@@ -942,7 +942,7 @@ DRIFT: AS-001 (status: candidate) references asset path 'assets/does_not_exist.p
 ```
 and a non-zero exit.
 
-- [ ] **Step 6: Confirm the accepted-without-citation check fires**
+- [x] **Step 6: Confirm the accepted-without-citation check fires**
 
 Append a second, independent entry rather than mutating AS-001 in place —
 `sed`'s range-address substitution syntax (`0,/pat/{...}`) is a GNU
@@ -978,7 +978,7 @@ DRIFT: AS-002 is accepted but its Experiential verification field does not cite 
 with a non-zero exit. (AS-002's own asset-path check does not fire — its
 file exists.)
 
-- [ ] **Step 7: Confirm the missing-cited-file check fires**
+- [x] **Step 7: Confirm the missing-cited-file check fires**
 
 Run:
 ```bash
@@ -1007,7 +1007,7 @@ DRIFT: AS-003 cites review note 'docs/agent/reviews/2026-07-25-nonexistent.md' b
 ```
 and a non-zero exit.
 
-- [ ] **Step 8: Confirm citing a real file clears that specific check**
+- [x] **Step 8: Confirm citing a real file clears that specific check**
 
 Run:
 ```bash
@@ -1020,7 +1020,7 @@ Expected: `AS-003 checks all clear`. (AS-001 and AS-002's failures are
 expected to still be present — they were never fixed, only AS-003's
 specific citation gap was.)
 
-- [ ] **Step 9: Clean up and commit**
+- [x] **Step 9: Clean up and commit**
 
 ```bash
 rm -rf /tmp/agent-kit-gate-drift
@@ -1040,7 +1040,7 @@ against a clean fixture project.
 - Consumes: every artifact produced by Tasks 1-7.
 - Produces: nothing persisted in the repo; disposable fixtures under `/tmp`.
 
-- [ ] **Step 1: Build a fully clean fixture from scratch**
+- [x] **Step 1: Build a fully clean fixture from scratch**
 
 Run:
 ```bash
@@ -1056,7 +1056,7 @@ Expected: dry-run output lists `create` for `docs/agent/ledgers/ASSET_LEDGER.md`
 `docs/agent/ensembles.md`, and `docs/agent/reviews/README.md` exactly once
 each, and does **not** list `PLACEHOLDER_DEBT.md`.
 
-- [ ] **Step 2: Run the real sync**
+- [x] **Step 2: Run the real sync**
 
 Run:
 ```bash
@@ -1065,7 +1065,7 @@ tools/kit-sync.sh /tmp/agent-kit-gate-fixture-clean
 ```
 Expected: `kit-sync: done → /tmp/agent-kit-gate-fixture-clean`.
 
-- [ ] **Step 3: Run check-drift.sh and confirm a full pass**
+- [x] **Step 3: Run check-drift.sh and confirm a full pass**
 
 Run:
 ```bash
@@ -1081,7 +1081,7 @@ plan's Task 7 documented; create an empty placeholder
 `docs/agent/project-architecture.md` in the fixture only, to isolate the
 result, and re-run.)
 
-- [ ] **Step 4: Confirm each new drift check fires independently, then clean up**
+- [x] **Step 4: Confirm each new drift check fires independently, then clean up**
 
 Run:
 ```bash
@@ -1101,7 +1101,7 @@ DRIFT: docs/agent/ensembles.md not found — run kit-sync.sh
 ensembles check fires
 ```
 
-- [ ] **Step 5: Clean up the fixture**
+- [x] **Step 5: Clean up the fixture**
 
 Run:
 ```bash
