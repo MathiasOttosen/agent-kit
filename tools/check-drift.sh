@@ -216,6 +216,20 @@ if [ -f "$ledger" ]; then
       found { print }
     ' "$ledger"
   }
+  exp_field_block() { # exp_field_block <id> <label> — field value incl. wrapped continuation lines
+    awk -v id="$1" -v label="$2" '
+      /<!--/ { comment=1 } comment { if (/-->/) comment=0; next }
+      $0 ~ "^## \\[" id "\\]" { found=1; next }
+      found && capturing {
+        if ($0 ~ /^- \*\*/ || $0 ~ /^## /) { exit }
+        print; next
+      }
+      found && $0 ~ ("^- \\*\\*" label ":\\*\\*") {
+        sub(/^- \*\*[^*]+:\*\*[[:space:]]*/, ""); print; capturing=1; next
+      }
+      found && /^## / { exit }
+    ' "$ledger"
+  }
   for id in $(grep -oE '^## \[EXP-[0-9]+\]' "$ledger" | grep -oE 'EXP-[0-9]+'); do
     status="$(exp_field "$id" Status)"
     vclass="$(exp_field "$id" "Verification class")"
@@ -224,7 +238,8 @@ if [ -f "$ledger" ]; then
       resolved*)
         case "$vclass" in
           experiential*)
-            note_path="$(printf '%s\n' "$body" | grep -oE 'docs/agent/reviews/[A-Za-z0-9._-]+\.md' | head -1)"
+            resolution="$(exp_field_block "$id" "Resolution note")"
+            note_path="$(printf '%s\n' "$resolution" | grep -oE 'docs/agent/reviews/[A-Za-z0-9._-]+\.md' | head -1)"
             if [ -z "$note_path" ]; then
               fail "$id is experiential-class and resolved but its resolution does not cite a review note (docs/agent/reviews/*.md)"
             elif [ ! -f "$note_path" ]; then

@@ -16,8 +16,12 @@ Status vocabulary (exactly these):
   deferred — until <concrete trigger or date>, decided <date>
   resolved — <outcome>, <date>
 
-Every experiment declares a verification class at open time — reused
-verbatim from `ASSET_LEDGER.md` so agents learn the taxonomy once:
+Every experiment declares ONE of these three classes at open time — the
+class definitions themselves are reused verbatim from `ASSET_LEDGER.md` so
+agents learn the taxonomy once, but the shape differs: an asset carries all
+three as parallel fields it passes through in sequence, while an experiment
+is filed under exactly one, chosen up front, because "good enough" for a
+hypothesis is a single bar, not three:
   mechanical    — an automated check/test/benchmark passes; agent-adjudicated.
   observational — observed behavior in the running system via the engine
                   bridge; agent-adjudicated, reported without rounding an
