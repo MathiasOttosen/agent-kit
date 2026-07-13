@@ -44,3 +44,13 @@ this project adopts it; leave as placeholder text if it hasn't yet.>
 whole game, appears on the marketing surface, is among the player's first
 contact, or is part of how a player would describe what the game is — and
 whatever stricter bar this project applies to them. May start empty.>
+
+## Tunable Constants
+
+<PROJECT-SPECIFIC: the project's single tuning surface for feel-governing
+numerics — where it lives (e.g. an exported Godot `Resource` plus a debug
+overlay; see `project-architecture.md` for the concrete wiring) and the rule
+for when a literal graduates onto it: expose a constant here once a human has
+actually wanted to change it, or once it gates a stated feel hypothesis. The
+agent does not iterate on feel values that live on this surface — it exposes
+them and hands over the dial. May start empty.>
