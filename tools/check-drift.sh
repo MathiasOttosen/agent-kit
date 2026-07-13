@@ -40,6 +40,7 @@ claude_imports=(
   "@AGENTS.md"
   "@docs/agent/agent-operations.md"
   "@docs/agent/agent-context.md"
+  "@docs/agent/design-context.md"
   "@docs/agent/project-architecture.md"
 )
 if [ -f CLAUDE.md ]; then
@@ -54,6 +55,7 @@ fi
 agents_paths=(
   "docs/agent/agent-operations.md"
   "docs/agent/agent-context.md"
+  "docs/agent/design-context.md"
   "docs/agent/project-architecture.md"
 )
 if [ -f AGENTS.md ]; then
@@ -100,6 +102,13 @@ if [ -f CLAUDE.md ]; then
   grep -q "<!-- BEGIN SUPERPOWERS PRECEDENCE" CLAUDE.md ||
     fail "CLAUDE.md is missing the SUPERPOWERS PRECEDENCE block — run kit-sync.sh, or if this project predates the feature, backfill it manually first"
 fi
+
+# ------------------------------------------------ 2c. design-context existence
+# design-context.md is fillable like project-architecture.md, but unlike
+# project-architecture.md it ships from a kit template (see kit-sync.sh), so
+# its absence after a sync is a meaningful drift signal, not an expected gap.
+dc="docs/agent/design-context.md"
+[ -f "$dc" ] || fail "$dc not found — run kit-sync.sh"
 
 # ----------------------------------------------------- 3. kit-copy integrity
 # Manifest line format: <sha256>  <project-relpath>  <kit-relpath>
