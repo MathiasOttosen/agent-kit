@@ -54,6 +54,15 @@ manual adjustment of the same kind — yours or Mathias's, observed across the
 conversation or session history — actively examine and represent the option
 of building an instrument for it (`docs/agent/instruments.md`) rather than
 assumingly discarding the idea for perceived lack of effect.
+
+**Inception:** if `docs/agent/design-context.md` still reads as placeholder
+text (its `<PROJECT-SPECIFIC: ...>` markers unfilled, at minimum in
+Manifesto or the AI-Usage Response Mapping section) at the start of a
+Deliberation session, that is this session's first order of business — walk
+`docs/agent/inception-checklist.md` before any other Deliberation work,
+using `templates/design-contexts/` presets as optional starting points.
+This is the concrete mechanism `agent-operations.md` §3's mid-inception
+pause-and-present-tradeoff default exists to backstop.
 <!-- END MODE CONTRACT -->
 
 Declare this mode in one line ("Operating in Deliberation mode."), then proceed

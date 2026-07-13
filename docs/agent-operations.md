@@ -65,9 +65,9 @@ whichever response level the project's policy assigns to its most cautious
 tier, even if the artifact isn't literally art or narrative text.
 
 A project whose `design-context.md` response mapping is still placeholder
-text (mid-inception; see the kit's project inception flow) defaults to
-pause-and-present-tradeoff for anything Tier 2 or above until it is filled —
-an unfilled policy is not permission.
+text (mid-inception; see `docs/agent/inception-checklist.md`, §13 below)
+defaults to pause-and-present-tradeoff for anything Tier 2 or above until it
+is filled — an unfilled policy is not permission.
 
 ## 4. Ledger Protocol
 
@@ -298,3 +298,19 @@ proposed by the agent and confirmed by Mathias before being built.
 represent instrumentation opportunities surfaced during discussion, rather
 than assumingly discarding them for perceived lack of effect — see the
 Deliberation mode contract.
+
+## 13. Project Inception
+
+A project's `docs/agent/design-context.md` does not start from a blank
+philosophy. `docs/agent/inception-checklist.md` — walked through in the
+first Deliberation session where the file is still placeholder text (see
+the Deliberation mode contract's Inception clause) — covers the manifesto,
+the per-tier AI-usage response mapping, the disclosure stance, the initial
+fidelity band, identity-defining classifications, and the initial ensemble
+registry.
+
+**Preset library:** `templates/design-contexts/` in the kit repo — named,
+copyable `design-context.md` starting points extracted from real projects
+(The Pattern's is the first). Selecting a preset copies its content; it is
+never a live link back to the preset or the project it came from —
+divergence after copying is expected and fine.

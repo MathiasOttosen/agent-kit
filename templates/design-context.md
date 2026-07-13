@@ -4,8 +4,11 @@ This is the project-layer counterpart to the kit's `agent-context.md`. Where
 the kit stays deliberately design-agnostic, this file carries everything
 `agent-context.md`'s Part 1 used to assert as universal: this project's (or
 project series') design philosophy, and how strictly it treats AI-generated
-content. Filled during the project's inception flow — see the kit's
-`README.md` — and never overwritten by `kit-sync.sh` once it exists.
+content. Filled during the project's inception flow — see
+`docs/agent/inception-checklist.md` (walked through in the first
+Deliberation session) and this kit's `templates/design-contexts/` preset
+library for copyable starting points — and never overwritten by
+`kit-sync.sh` once it exists.
 
 ## Design Philosophy
 

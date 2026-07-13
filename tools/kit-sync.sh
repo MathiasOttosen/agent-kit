@@ -8,8 +8,8 @@
 #      templates/mode-contracts/ (single source for contract text).
 #   2. Kit-managed files (always overwritten in the project):
 #        docs/agent/agent-context.md, docs/agent/agent-operations.md,
-#        .claude/commands/mode/*.md, .opencode/agent/*.md,
-#        tools/agent/check-drift.sh
+#        docs/agent/inception-checklist.md, .claude/commands/mode/*.md,
+#        .opencode/agent/*.md, tools/agent/check-drift.sh
 #   3. Fillable/accumulating files (created only if absent — never clobbers
 #      filled placeholders or ledger entries):
 #        AGENTS.md, CLAUDE.md, opencode.json, docs/agent/design-context.md,
@@ -90,11 +90,13 @@ done
 managed_src=(
   "docs/agent-context.md"
   "docs/agent-operations.md"
+  "docs/inception-checklist.md"
   "tools/check-drift.sh"
 )
 managed_dst=(
   "docs/agent/agent-context.md"
   "docs/agent/agent-operations.md"
+  "docs/agent/inception-checklist.md"
   "tools/agent/check-drift.sh"
 )
 for m in $modes; do
@@ -158,6 +160,9 @@ for i in "${!fillable_src[@]}"; do
   else
     mkdir -p "$(dirname "$dst")"
     cp "$src" "$dst"
+  fi
+  if [ "${fillable_dst[$i]}" = "docs/agent/design-context.md" ]; then
+    note "          -> new project? see docs/agent/inception-checklist.md and this kit's templates/design-contexts/ preset library before filling it in"
   fi
 done
 

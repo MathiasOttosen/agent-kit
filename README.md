@@ -16,10 +16,12 @@ Per-project bindings (the engine MCP bridge, engine conventions,
 docs/
   agent-context.md        canonical: AI-usage tiers + mode discipline
   agent-operations.md     canonical: operational rules (distilled from the spec)
+  inception-checklist.md  canonical: project inception checklist (manifesto, tiers, disclosure, ensembles)
 templates/
   AGENTS.md               thin native config for Codex + OpenCode (fill <placeholders>)
   CLAUDE.md               thin native config for Claude Code
   design-context.md       thin per-project design-philosophy + AI-policy template (fill <placeholders>)
+  design-contexts/        preset library — copyable design-context.md starting points (The Pattern's is the first)
   opencode.json           OpenCode instructions wiring
   ledgers/                three empty ledgers, each with its format spec in its header
   mode-contracts/         the five mode contracts — the single source for mode text
@@ -57,6 +59,9 @@ touching the rest of the file.)
 After first sync in a new project: fill the `<PROJECT-SPECIFIC>` placeholders
 in `AGENTS.md` and `docs/agent/design-context.md`, and grow
 `docs/agent/project-architecture.md` from the first Deliberation sessions.
+For `design-context.md` specifically, use `docs/agent/inception-checklist.md`
+(scaffolded by the same sync) and the `templates/design-contexts/` preset
+library rather than starting from a blank page.
 
 ## Editing a principle
 
