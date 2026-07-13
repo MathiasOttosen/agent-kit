@@ -34,34 +34,40 @@ reliably:
 > - Real cost → pause, and present the tradeoff rather than a binary yes/no.
 
 "Real cost" includes, at minimum: work that is difficult or slow to reverse,
-work that other unfinished work would come to depend on, and anything crossing
-a Tier 2+ boundary.
+work that other unfinished work would come to depend on, and anything the
+active project's `design-context.md` marks as escalation-worthy under its own
+response mapping (see §3).
 
-## 3. Tier Response Mapping
+## 3. Policy Consultation Mechanism
 
-The tiers are advisory consequence surfaced during reasoning, not permissions
-to check before acting — and they apply to decisions that don't look like
-"should I use AI for art" on the surface (reaching for a placeholder texture
-generator while scaffolding a scene counts).
+Tiers are advisory consequence surfaced during reasoning, not permissions to
+check before acting. What response a tier carries — no flagging, flag-and-
+proceed, or pause-and-present-tradeoff — is not fixed by this document. It is
+declared per project (or project series) in that project's
+`docs/agent/design-context.md`, consulted alongside the rest of project
+context at session start. This kit stays opinionated about the *mechanism*
+for consulting and acting on that mapping; it has deliberately stopped being
+opinionated about what the mapping says.
 
-- **Tier 0/1** (infrastructure; design/systems reasoning): no flagging
-  required. Proceed normally.
-- **Tier 2, general case** (ambient/SFX): flag and proceed. State the tier and
-  the disclosure obligation in the same turn as the action, without waiting
-  for approval — a "small edit" outcome under the decision rule.
-- **Tier 2, high end** (signature/thematic music, or anything intended to
-  define the game's public identity) **and Tier 3/4** (final visual art;
-  narrative/worldbuilding text): pause and present the tradeoff before
-  proceeding — "real cost" outcomes.
+This applies to decisions that don't look like "should I use AI for art" on
+the surface — reaching for a placeholder texture generator while scaffolding
+a scene counts — as much as to the obvious cases.
 
-For anything that doesn't cleanly slot into a tier, fall back to two questions
-in order: (1) **Infrastructure or craft?** Is this artifact something a player
-experiences as voice/authorship, or something that serves the system
-invisibly? (2) **Does this risk breaking authored coherence?** Would AI here
-introduce inconsistency into the world's ground truth that undermines the
-player's ability to build a correct mental model of it ("unknown ≠ random")?
-If either answer trends toward "craft" or "yes, risks coherence," treat it at
-Tier 3/4 caution even if it isn't literally art or narrative text.
+For anything that doesn't cleanly slot into a tier, fall back to two
+questions in order: (1) **Infrastructure or craft?** Is this artifact
+something a player experiences as voice/authorship, or something that serves
+the system invisibly? (2) **Does this risk breaking authored coherence?**
+Would AI here introduce inconsistency into the world's ground truth that
+undermines the player's ability to build a correct mental model of it, if the
+project's design context states such a coherence principle? If either answer
+trends toward "craft" or "yes, risks coherence," treat the artifact at
+whichever response level the project's policy assigns to its most cautious
+tier, even if the artifact isn't literally art or narrative text.
+
+A project whose `design-context.md` response mapping is still placeholder
+text (mid-inception; see the kit's project inception flow) defaults to
+pause-and-present-tradeoff for anything Tier 2 or above until it is filled —
+an unfilled policy is not permission.
 
 ## 4. Ledger Protocol
 
