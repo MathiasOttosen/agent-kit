@@ -1,6 +1,6 @@
 # Kit/Policy Decoupling — Foundation Layer Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Split `agent-kit`'s canonical docs and tooling so design philosophy
 and AI-usage response policy move from kit-wide defaults into a new
@@ -63,7 +63,7 @@ validation approach.
   Part 3 (`# Part 3: Document Confidence and Mode Discipline`, currently lines
   201-241) is untouched — verified explicitly in this task's test.
 
-- [ ] **Step 1: Write the verification script and confirm it fails against current content**
+- [x] **Step 1: Write the verification script and confirm it fails against current content**
 
 Run:
 ```bash
@@ -86,7 +86,7 @@ echo "UNEXPECTED-PASS"
 Expected: `EXPECTED-FAIL: old content still present, new pointer absent` (exit 1) —
 this confirms the assertions are meaningful before the edit lands.
 
-- [ ] **Step 2: Replace Part 1 (lines 19-137) with a project-layer pointer**
+- [x] **Step 2: Replace Part 1 (lines 19-137) with a project-layer pointer**
 
 Replace the entire block from `# Part 1: Design Philosophy` (line 21) through
 the blank line immediately before `# Part 2: AI-Usage Tiers and Disclosure
@@ -109,7 +109,7 @@ any given project is trying to build. It has deliberately stopped being
 opinionated about what a game should be.
 ```
 
-- [ ] **Step 3: Reduce Part 2's tier table to remove prescriptive response language**
+- [x] **Step 3: Reduce Part 2's tier table to remove prescriptive response language**
 
 Locate the table starting at (pre-edit) line 152 and replace it in full with:
 
@@ -125,7 +125,7 @@ Locate the table starting at (pre-edit) line 152 and replace it in full with:
 | 4 | Narrative/worldbuilding text — anything that constitutes authored world-truth | **Required**; treat as a design-integrity issue first, reputational issue second | Narrative content risks introducing interpretive noise into a world whose coherence depends on there being one authored truth — the specific risk a project's own coherence criterion, if it states one, exists to catch. |
 ```
 
-- [ ] **Step 4: Rewrite the two hard rules to separate tracking from response**
+- [x] **Step 4: Rewrite the two hard rules to separate tracking from response**
 
 Replace the `## Two hard rules` section with:
 
@@ -143,7 +143,7 @@ Replace the `## Two hard rules` section with:
   Tracking mechanics are specified in `agent-operations.md`.
 ```
 
-- [ ] **Step 5: Rewrite the fallback test to remove the hardcoded "Tier 3/4 caution" response**
+- [x] **Step 5: Rewrite the fallback test to remove the hardcoded "Tier 3/4 caution" response**
 
 Replace the closing section (`## The underlying test, for anything that
 doesn't cleanly fit a tier`) so its last line reads:
@@ -158,7 +158,7 @@ mapping (`agent-operations.md` §3), not this document's concern.
 (Only the final paragraph changes; the two numbered questions above it are
 unchanged — copy them forward as-is.)
 
-- [ ] **Step 6: Re-run the verification script**
+- [x] **Step 6: Re-run the verification script**
 
 Run: the same script from Step 1.
 Expected:
@@ -169,7 +169,7 @@ UNEXPECTED-PASS
 means the *edit* succeeded: old content is gone, the new pointer is present,
 and Part 3 is intact. Confirm the exit code is 0.)
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add docs/agent-context.md
@@ -191,7 +191,7 @@ git commit -m "docs: decouple design philosophy and response mapping out of agen
   `docs/agent/design-context.md`, which Task 6's `check-drift.sh` edit will
   reference by file path only (not by heading text) — no coupling risk.
 
-- [ ] **Step 1: Write the verification script and confirm it fails against current content**
+- [x] **Step 1: Write the verification script and confirm it fails against current content**
 
 Run:
 ```bash
@@ -209,7 +209,7 @@ exit 1
 ```
 Expected: `EXPECTED-FAIL: new heading not present yet` (exit 1).
 
-- [ ] **Step 2: Reword §2's closing line**
+- [x] **Step 2: Reword §2's closing line**
 
 Replace the final paragraph of §2 (currently: `"Real cost" includes, at
 minimum: work that is difficult or slow to reverse, work that other
@@ -223,7 +223,7 @@ active project's `design-context.md` marks as escalation-worthy under its own
 response mapping (see §3).
 ```
 
-- [ ] **Step 3: Replace §3 in full**
+- [x] **Step 3: Replace §3 in full**
 
 Replace the entire `## 3. Tier Response Mapping` section with:
 
@@ -260,7 +260,7 @@ pause-and-present-tradeoff for anything Tier 2 or above until it is filled —
 an unfilled policy is not permission.
 ```
 
-- [ ] **Step 4: Re-run the verification script**
+- [x] **Step 4: Re-run the verification script**
 
 Run: the same script from Step 1.
 Expected:
@@ -280,7 +280,7 @@ grep -qF "docs/agent/design-context.md" docs/agent-operations.md || echo "FAIL: 
 ```
 Expected: no output (all three checks pass silently).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/agent-operations.md
@@ -303,7 +303,7 @@ git commit -m "docs: replace hardcoded tier response mapping with policy consult
   `## Design Philosophy`, `## AI-Usage Response Mapping`,
   `## Disclosure Stance`, `## Fidelity Band`, `## Identity-Defining Assets`.
 
-- [ ] **Step 1: Write the verification script and confirm it fails (file doesn't exist yet)**
+- [x] **Step 1: Write the verification script and confirm it fails (file doesn't exist yet)**
 
 Run:
 ```bash
@@ -312,7 +312,7 @@ test -f templates/design-context.md && echo "UNEXPECTED-PASS" || echo "EXPECTED-
 ```
 Expected: `EXPECTED-FAIL: file does not exist yet`.
 
-- [ ] **Step 2: Create the template**
+- [x] **Step 2: Create the template**
 
 Create `templates/design-context.md`:
 
@@ -365,7 +365,7 @@ contact, or is part of how a player would describe what the game is — and
 whatever stricter bar this project applies to them. May start empty.>
 ```
 
-- [ ] **Step 3: Add the file to the README's Contents listing**
+- [x] **Step 3: Add the file to the README's Contents listing**
 
 In `README.md`, in the `templates/` block of the Contents section (currently
 listing `AGENTS.md`, `CLAUDE.md`, `opencode.json`, `ledgers/`,
@@ -376,7 +376,7 @@ immediately after the `CLAUDE.md` line:
   design-context.md       thin per-project design-philosophy + AI-policy template (fill <placeholders>)
 ```
 
-- [ ] **Step 4: Re-run the verification script and check all five headers**
+- [x] **Step 4: Re-run the verification script and check all five headers**
 
 Run:
 ```bash
@@ -393,7 +393,7 @@ file exists
 ```
 (no `MISSING:` lines).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add templates/design-context.md README.md
@@ -417,7 +417,7 @@ git commit -m "feat: add design-context.md template for per-project design philo
   and opencode.json) and `@docs/agent/design-context.md` (in CLAUDE.md) —
   Task 6 greps for these two exact forms.
 
-- [ ] **Step 1: Write the verification script and confirm it fails**
+- [x] **Step 1: Write the verification script and confirm it fails**
 
 Run:
 ```bash
@@ -433,7 +433,7 @@ echo "UNEXPECTED-PASS"
 ```
 Expected: all three `EXPECTED-FAIL` lines print (exit 1).
 
-- [ ] **Step 2: Replace `templates/AGENTS.md` in full**
+- [x] **Step 2: Replace `templates/AGENTS.md` in full**
 
 ```markdown
 # Agent Instructions — <PROJECT NAME>
@@ -466,7 +466,7 @@ explicitly before proceeding. Do not silently prefer either version.
 - <PROJECT-SPECIFIC: build command, test command, engine version>
 ```
 
-- [ ] **Step 3: Add the import line to `templates/CLAUDE.md`**
+- [x] **Step 3: Add the import line to `templates/CLAUDE.md`**
 
 Insert a new line 5 (`@docs/agent/design-context.md`) after the existing
 `@docs/agent/agent-context.md` line and before `@docs/agent/project-architecture.md`,
@@ -483,7 +483,7 @@ so the top of the file reads:
 (Everything from the blank line and `# Claude Code specifics` onward, including
 the `SUPERPOWERS PRECEDENCE` block, is unchanged.)
 
-- [ ] **Step 4: Add the entry to `templates/opencode.json`**
+- [x] **Step 4: Add the entry to `templates/opencode.json`**
 
 ```json
 {
@@ -497,7 +497,7 @@ the `SUPERPOWERS PRECEDENCE` block, is unchanged.)
 }
 ```
 
-- [ ] **Step 5: Re-run the verification script**
+- [x] **Step 5: Re-run the verification script**
 
 Run: the same script from Step 1.
 Expected:
@@ -512,7 +512,7 @@ python3 -c "import json; json.load(open('templates/opencode.json'))" && echo "op
 Expected: `templates/AGENTS.md` ≤ 45 lines (should read 28), `templates/CLAUDE.md`
 ≤ 25 lines (should read 22), and `opencode.json: valid JSON`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add templates/AGENTS.md templates/CLAUDE.md templates/opencode.json
@@ -532,7 +532,7 @@ git commit -m "feat: point native-config templates at design-context.md"
 - Produces: a fixture project directory containing
   `docs/agent/design-context.md` after sync — Task 6 and Task 7 exercise this.
 
-- [ ] **Step 1: Set up a scratch fixture project and confirm the dry run doesn't mention the new file**
+- [x] **Step 1: Set up a scratch fixture project and confirm the dry run doesn't mention the new file**
 
 Run:
 ```bash
@@ -543,7 +543,7 @@ tools/kit-sync.sh --dry-run /tmp/agent-kit-fixture | grep -i "design-context" &&
 ```
 Expected: `EXPECTED-FAIL: design-context.md not in dry-run output yet`.
 
-- [ ] **Step 2: Add the entry to the fillable arrays**
+- [x] **Step 2: Add the entry to the fillable arrays**
 
 In `tools/kit-sync.sh`, the `fillable_src`/`fillable_dst` arrays currently read:
 
@@ -593,7 +593,7 @@ fillable_dst=(
 )
 ```
 
-- [ ] **Step 3: Re-run the dry run against the same fixture**
+- [x] **Step 3: Re-run the dry run against the same fixture**
 
 Run:
 ```bash
@@ -605,7 +605,7 @@ Expected:
 create  docs/agent/design-context.md (fill <placeholders> after sync)
 ```
 
-- [ ] **Step 4: Run a real sync and confirm the file lands with matching content**
+- [x] **Step 4: Run a real sync and confirm the file lands with matching content**
 
 Run:
 ```bash
@@ -619,7 +619,7 @@ kit-sync: done → /tmp/agent-kit-fixture
 MATCH
 ```
 
-- [ ] **Step 5: Confirm sync never overwrites an already-filled file**
+- [x] **Step 5: Confirm sync never overwrites an already-filled file**
 
 Run:
 ```bash
@@ -634,7 +634,7 @@ kit-sync: done → /tmp/agent-kit-fixture
 # Hand-filled content, must survive
 ```
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add tools/kit-sync.sh
@@ -659,7 +659,7 @@ git commit -m "feat: scaffold design-context.md via kit-sync.sh (create-if-absen
   `design-context.md` or its pointers are missing, and passes when they are
   present — exercised end-to-end in Task 7.
 
-- [ ] **Step 1: Confirm the script is valid bash before editing**
+- [x] **Step 1: Confirm the script is valid bash before editing**
 
 Run:
 ```bash
@@ -668,7 +668,7 @@ bash -n tools/check-drift.sh && echo "syntax OK"
 ```
 Expected: `syntax OK`.
 
-- [ ] **Step 2: Run check-drift.sh against the Task 5 fixture and confirm it does NOT yet catch a missing design-context.md**
+- [x] **Step 2: Run check-drift.sh against the Task 5 fixture and confirm it does NOT yet catch a missing design-context.md**
 
 Run:
 ```bash
@@ -678,7 +678,7 @@ rm -f /tmp/agent-kit-fixture/docs/agent/design-context.md
 ```
 Expected: `EXPECTED-FAIL: no check for design-context.md yet`.
 
-- [ ] **Step 3: Add `design-context.md` to `claude_imports`**
+- [x] **Step 3: Add `design-context.md` to `claude_imports`**
 
 Replace:
 
@@ -703,7 +703,7 @@ claude_imports=(
 )
 ```
 
-- [ ] **Step 4: Add `design-context.md` to `agents_paths`**
+- [x] **Step 4: Add `design-context.md` to `agents_paths`**
 
 Replace:
 
@@ -730,7 +730,7 @@ agents_paths=(
 `opencode.json` loop later in the script — no separate edit needed for the
 opencode check.)
 
-- [ ] **Step 5: Add an existence-only check for `design-context.md`**
+- [x] **Step 5: Add an existence-only check for `design-context.md`**
 
 Immediately after the closing of section "2b. superpowers precedence marker"
 (before "3. kit-copy integrity"), insert:
@@ -744,7 +744,7 @@ dc="docs/agent/design-context.md"
 [ -f "$dc" ] || fail "$dc not found — run kit-sync.sh"
 ```
 
-- [ ] **Step 6: Confirm syntax, then re-run against the fixture with the file still missing**
+- [x] **Step 6: Confirm syntax, then re-run against the fixture with the file still missing**
 
 Run:
 ```bash
@@ -758,7 +758,7 @@ DRIFT: docs/agent/design-context.md not found — run kit-sync.sh
 ```
 and a non-zero exit (confirm with `echo $?` showing a value other than 0).
 
-- [ ] **Step 7: Restore the file via sync and confirm check-drift.sh now passes on this specific check**
+- [x] **Step 7: Restore the file via sync and confirm check-drift.sh now passes on this specific check**
 
 Run:
 ```bash
@@ -771,7 +771,7 @@ unrelated drift failures from the minimal fixture — e.g. missing `.kit-manifes
 entries for files not yet created in this fixture — are out of scope for this
 task and are addressed in Task 7's full walkthrough).
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add tools/check-drift.sh
@@ -790,7 +790,7 @@ internally consistent.
 - Consumes: every artifact produced by Tasks 1-6.
 - Produces: nothing persisted in the repo; a disposable fixture under `/tmp`.
 
-- [ ] **Step 1: Build a fully clean fixture from scratch**
+- [x] **Step 1: Build a fully clean fixture from scratch**
 
 Run:
 ```bash
@@ -808,7 +808,7 @@ kit-managed copies (`docs/agent/agent-context.md`, `docs/agent/agent-operations.
 `tools/agent/check-drift.sh`, mode command/agent files) — confirm
 `docs/agent/design-context.md` appears exactly once in the `create` list.
 
-- [ ] **Step 2: Run the real sync**
+- [x] **Step 2: Run the real sync**
 
 Run:
 ```bash
@@ -817,7 +817,7 @@ tools/kit-sync.sh /tmp/agent-kit-fixture-clean
 ```
 Expected: `kit-sync: done → /tmp/agent-kit-fixture-clean`.
 
-- [ ] **Step 3: Run check-drift.sh and confirm a full pass**
+- [x] **Step 3: Run check-drift.sh and confirm a full pass**
 
 Run:
 ```bash
@@ -837,7 +837,7 @@ introduced by this plan, then create an empty placeholder
 `docs/agent/project-architecture.md` in the fixture only, to isolate the
 result, and re-run.)
 
-- [ ] **Step 4: Confirm the drift check actually fires — delete the file and re-check**
+- [x] **Step 4: Confirm the drift check actually fires — delete the file and re-check**
 
 Run:
 ```bash
@@ -849,7 +849,7 @@ echo "exit: $?"
 Expected: output includes `DRIFT: docs/agent/design-context.md not found —
 run kit-sync.sh` and a non-zero exit code.
 
-- [ ] **Step 5: Confirm the pointer check fires independently — restore the file but strip the CLAUDE.md import**
+- [x] **Step 5: Confirm the pointer check fires independently — restore the file but strip the CLAUDE.md import**
 
 Run:
 ```bash
@@ -865,7 +865,7 @@ Expected: output includes
 `DRIFT: CLAUDE.md is missing import '@docs/agent/design-context.md' — canonical content will not load into Claude Code`
 and a non-zero exit code.
 
-- [ ] **Step 6: Clean up the fixture**
+- [x] **Step 6: Clean up the fixture**
 
 Run:
 ```bash
