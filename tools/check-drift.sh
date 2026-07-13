@@ -187,6 +187,62 @@ fi
 cm_ledger="docs/agent/ledgers/CONCEPTUAL_MODEL.md"
 [ -f "$cm_ledger" ] || fail "$cm_ledger not found — run kit-sync.sh"
 
+# --------------------- 4c. experiment verification classes and attempt budgets
+# OPEN_EXPERIMENTS.md entries are parsed for two things, mirroring the asset
+# gate's citation discipline: (a) an experiential-class entry resolved
+# without citing an existing review note; (b) an entry whose recorded
+# Attempts used has reached its Attempt budget with no Pivot note recorded —
+# the mechanical trace of a stop-and-present-tradeoff step being skipped.
+# Neither check verifies the judgment itself, only the citation/record's
+# presence, per the same "enforceable rather than honor-system" design as
+# the asset gate's checks.
+ledger="docs/agent/ledgers/OPEN_EXPERIMENTS.md"
+if [ -f "$ledger" ]; then
+  exp_field() { # exp_field <id> <label>
+    awk -v id="$1" -v label="$2" '
+      /<!--/ { comment=1 } comment { if (/-->/) comment=0; next }
+      $0 ~ "^## \\[" id "\\]" { found=1; next }
+      found && $0 ~ ("\\*\\*" label ":\\*\\*") {
+        sub(/^.*\*\*[^*]+:\*\*[[:space:]]*/, ""); print; exit
+      }
+      found && /^## / { exit }
+    ' "$ledger"
+  }
+  exp_body() { # exp_body <id> — full entry text, for free-text citation scans
+    awk -v id="$1" '
+      /<!--/ { comment=1 } comment { if (/-->/) comment=0; next }
+      $0 ~ "^## \\[" id "\\]" { found=1; next }
+      found && /^## / { exit }
+      found { print }
+    ' "$ledger"
+  }
+  for id in $(grep -oE '^## \[EXP-[0-9]+\]' "$ledger" | grep -oE 'EXP-[0-9]+'); do
+    status="$(exp_field "$id" Status)"
+    vclass="$(exp_field "$id" "Verification class")"
+    body="$(exp_body "$id")"
+    case "$status" in
+      resolved*)
+        case "$vclass" in
+          experiential*)
+            note_path="$(printf '%s\n' "$body" | grep -oE 'docs/agent/reviews/[A-Za-z0-9._-]+\.md' | head -1)"
+            if [ -z "$note_path" ]; then
+              fail "$id is experiential-class and resolved but its resolution does not cite a review note (docs/agent/reviews/*.md)"
+            elif [ ! -f "$note_path" ]; then
+              fail "$id cites review note '$note_path' but that file does not exist"
+            fi
+            ;;
+        esac
+        ;;
+    esac
+    budget="$(exp_field "$id" "Attempt budget" | grep -oE '^[0-9]+')"
+    used="$(exp_field "$id" "Attempts used" | grep -oE '^[0-9]+')"
+    if [ -n "$budget" ] && [ -n "$used" ] && [ "$used" -ge "$budget" ]; then
+      printf '%s\n' "$body" | grep -q '\*\*Pivot note:\*\*' ||
+        fail "$id has used $used/$budget attempts (budget exhausted) with no Pivot note recorded — stop-and-present-tradeoff was skipped"
+    fi
+  done
+fi
+
 # -------------------------------------------------------- 5. asset gate
 # ASSET_LEDGER.md entries are parsed for three things: (a) a non-superseded
 # entry's recorded asset path must exist on disk — a mechanical drift signal
@@ -242,6 +298,12 @@ fi
 # closure semantics to lint; only its presence matters mechanically.
 ensembles="docs/agent/ensembles.md"
 [ -f "$ensembles" ] || fail "$ensembles not found — run kit-sync.sh"
+
+# ------------------------------------------------ 5c. instruments registry existence
+# Existence-only — like ensembles.md, this registry carries no closure
+# semantics to lint; only its presence matters mechanically.
+instruments="docs/agent/instruments.md"
+[ -f "$instruments" ] || fail "$instruments not found — run kit-sync.sh"
 
 # -------------------------------------------------------------------- result
 if [ "$fail_count" -gt 0 ]; then
