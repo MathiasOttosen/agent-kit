@@ -39,3 +39,15 @@ unresolved is expected; it is not mess.
   assumption before stating target counts for content (endings, vocabulary
   size, interactable count, etc.). Broader figures are placeholders pending
   that slice's outcome, not asserted alongside it.
+
+**Class/bar-match rule:** when a hypothesis destined for `EXP-###` is
+discussed, state its "good enough" bar in terms its intended verification
+class can actually deliver — a bar like "feels responsive" filed under
+`observational` is malformed, and that mismatch is said explicitly here,
+before the entry is opened in Experimentation mode.
+
+**Instrumentation opportunities:** when discussion surfaces a repeated
+manual adjustment of the same kind — yours or Mathias's, observed across the
+conversation or session history — actively examine and represent the option
+of building an instrument for it (`docs/agent/instruments.md`) rather than
+assumingly discarding the idea for perceived lack of effect.

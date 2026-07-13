@@ -12,6 +12,12 @@ with the existing structure is surfaced as a decision point, not force-fit;
 supplied inputs that require workarounds are flagged per the operations doc.
 Verify behaviorally where the change is player-facing — run it and observe,
 don't just predict — and report inconclusive results as inconclusive.
+
+**Tunable constants:** the same rule as Experimentation mode applies here —
+a feel-governing numeric a human has actually wanted to adjust, or that
+gates a stated feel hypothesis, is exposed on the project's tuning surface
+(`design-context.md` Tunable Constants), never buried as a literal or
+iterated on directly by the agent.
 <!-- END MODE CONTRACT -->
 
 Declare this mode in one line ("Operating in Implementation mode."), then proceed
