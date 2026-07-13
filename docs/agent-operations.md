@@ -78,6 +78,10 @@ format spec and status vocabulary.
   entered at creation time and carried through the quality gate (see below).
 - `OPEN_EXPERIMENTS.md` (`EXP-###`) — unresolved-structure risk: anything
   implemented experimentally and not yet reconciled with the architecture.
+  Declares a verification class (mechanical / observational / experiential —
+  the same taxonomy the asset gate uses) and an attempt budget at open time;
+  an `experiential`-class entry may only resolve on a human verdict citing a
+  review note, matching the asset gate's citation discipline.
 - `INPUT_WORKAROUNDS.md` (`WK-###`) — workarounds for defective supplied
   inputs.
 - `CONCEPTUAL_MODEL.md` (`CM-#`) — unresolved-understanding risk: conceptual
@@ -124,6 +128,14 @@ what makes the gate mechanically checkable rather than honor-system
 vocabulary. Review sessions are judgment-triggered, not commit-triggered: an
 added or changed asset accrues to the next session rather than demanding an
 immediate review.
+
+**Attempt budgets and the pivot rule:** any generate-and-check loop — an
+`EXP-###` entry or an iterative `AS-###` candidate pass alike — declares its
+attempt budget at open time. On exhaustion, stop and present exactly three
+options: change approach, build an instrument, or accept the current output
+and record the defect — logged as a `Pivot note` on the entry. Never a
+silent further iteration. Budget numbers carry no kit-wide default; they are
+set per entry, pending real values from Slice 0.
 
 ## 5. Operating Modes
 
@@ -263,3 +275,26 @@ proceeding. Never silently prefer either version — silently picking one hides
 that a drift occurred at all, which is worse than the drift itself. The
 mechanical complement is `tools/agent/check-drift.sh`, run in Maintenance mode
 and by the optional pre-commit hook.
+
+## 12. Instrumentation
+
+Instruments — debug overlays, comparison harnesses, metrics probes — replace
+repeated manual judgment with a measurement. The instrument itself is always
+Tier 0 infrastructure (`agent-context.md` Part 2); whatever it produces is
+tiered and gated on its own merits, not inherited from the instrument's own
+Tier 0 status — an instrument that renders reference frames still puts those
+frames through the normal AI-usage tiers.
+
+**Trigger rule:** N repeated adjustments of the same class — the agent's own
+or an observed human's — propose an instrument before continuing, rather
+than repeating the adjustment a further time. N carries no kit-wide default;
+pending Slice 0.
+
+**Discovery surface:** `docs/agent/instruments.md` — an adjudicated
+registry, not a ledger; entries mature in place like `ensembles.md`,
+proposed by the agent and confirmed by Mathias before being built.
+
+**Deliberation-mode obligation:** during Deliberation, actively examine and
+represent instrumentation opportunities surfaced during discussion, rather
+than assumingly discarding them for perceived lack of effect — see the
+Deliberation mode contract.
