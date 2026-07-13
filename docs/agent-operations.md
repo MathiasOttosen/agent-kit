@@ -74,8 +74,8 @@ an unfilled policy is not permission.
 Four ledgers live in `docs/agent/ledgers/`; each file's header embeds its own
 format spec and status vocabulary.
 
-- `PLACEHOLDER_DEBT.md` (`PD-###`) — unshipped-content risk: every non-final
-  AI-touched Tier 2+ asset, even one created purely for internal iteration.
+- `ASSET_LEDGER.md` (`AS-###`) — every asset, AI-generated or human-made,
+  entered at creation time and carried through the quality gate (see below).
 - `OPEN_EXPERIMENTS.md` (`EXP-###`) — unresolved-structure risk: anything
   implemented experimentally and not yet reconciled with the architecture.
 - `INPUT_WORKAROUNDS.md` (`WK-###`) — workarounds for defective supplied
@@ -94,11 +94,36 @@ indistinguishable from a placeholder that quietly ships. (This does not apply
 to `CONCEPTUAL_MODEL.md` threads, which carry no such obligation.)
 
 **Cross-referencing:** when one piece of work has entries in two ledgers
-(e.g. an experimental feature that also introduces a Tier 2+ placeholder, or
-a hypothesis promoted from a `CM-#` thread into an `EXP-###` entry), each
-entry's `Linked:` field carries the other's ID. Resolving one must never be
-mistaken for resolving both — a resolution note states whether the linked
-entry is also resolved or explicitly remains open.
+(e.g. an experimental feature that also introduces an asset, or a hypothesis
+promoted from a `CM-#` thread into an `EXP-###` entry), each entry's
+`Linked:` field carries the other's ID. Resolving one must never be mistaken
+for resolving both — a resolution note states whether the linked entry is
+also resolved or explicitly remains open.
+
+**The asset gate:** an asset's `ASSET_LEDGER.md` entry has more states than a
+simple open/resolved placeholder — `candidate → accepted | rejected |
+superseded`, and `accepted → stale — pending re-review → (re-)accepted |
+superseded`. Every asset passes through three verification layers —
+mechanical and observational, adjudicated by the agent; experiential/
+coherence, adjudicated **only by a human**. The agent may never mark an
+asset `accepted` on mechanical or observational evidence alone; the
+strongest permitted agent report is "mechanically and observationally clean;
+ready for your judgment." Whether an asset is classified identity-defining
+(and what stricter bar that carries) is project policy, recorded in
+`design-context.md` — the kit ships the classification tests, not the bar.
+
+**Ensembles and review sessions:** an experiential verdict is a property of
+an asset in its ensemble, not the asset alone. `docs/agent/ensembles.md`
+(`EN-#`, non-padded, edited live like `CM-#`) is a **registry, not a
+ledger** — ensembles mature in place rather than resolving, and an asset may
+belong to more than one. Each review sitting produces one durable note at
+`docs/agent/reviews/YYYY-MM-DD-<slug>.md`, naming which `EN-#`(s) were
+reviewed and the verdict issued for each asset in view. Every `accepted`
+verdict in `ASSET_LEDGER.md` cites the review note that issued it — this is
+what makes the gate mechanically checkable rather than honor-system
+vocabulary. Review sessions are judgment-triggered, not commit-triggered: an
+added or changed asset accrues to the next session rather than demanding an
+immediate review.
 
 ## 5. Operating Modes
 
