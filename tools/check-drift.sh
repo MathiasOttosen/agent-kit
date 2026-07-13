@@ -187,6 +187,62 @@ fi
 cm_ledger="docs/agent/ledgers/CONCEPTUAL_MODEL.md"
 [ -f "$cm_ledger" ] || fail "$cm_ledger not found — run kit-sync.sh"
 
+# -------------------------------------------------------- 5. asset gate
+# ASSET_LEDGER.md entries are parsed for three things: (a) a non-superseded
+# entry's recorded asset path must exist on disk — a mechanical drift signal
+# distinguishing a real gap from a stale record; (b) an `accepted` entry's
+# Experiential verification field must cite a review note; (c) that cited
+# file must actually exist. None of this verifies the judgment itself —
+# only the citation's presence and the cited file's existence, per the
+# spec's explicit "enforceable rather than honor-system" design.
+as_ledger="docs/agent/ledgers/ASSET_LEDGER.md"
+if [ -f "$as_ledger" ]; then
+  as_field() { # as_field <id> <label>
+    awk -v id="$1" -v label="$2" '
+      /<!--/ { comment=1 } comment { if (/-->/) comment=0; next }
+      $0 ~ "^## \\[" id "\\]" { found=1; next }
+      found && $0 ~ ("\\*\\*" label ":\\*\\*") {
+        sub(/^.*\*\*[^*]+:\*\*[[:space:]]*/, ""); print; exit
+      }
+      found && /^## / { exit }
+    ' "$as_ledger"
+  }
+  for id in $(grep -oE '^## \[AS-[0-9]+\]' "$as_ledger" | grep -oE 'AS-[0-9]+'); do
+    status="$(as_field "$id" Status)"
+    case "$status" in
+      superseded*) : ;; # asset may legitimately be gone
+      *)
+        whatitis="$(as_field "$id" "What it is")"
+        path="$(printf '%s\n' "$whatitis" | grep -oE '`[^`]+`' | head -1 | tr -d '`')"
+        if [ -n "$path" ] && [ ! -e "$path" ]; then
+          fail "$id (status: $status) references asset path '$path' which does not exist on disk"
+        fi
+        ;;
+    esac
+    case "$status" in
+      accepted*)
+        exp="$(as_field "$id" "Experiential verification")"
+        echo "$exp" | grep -q '^accepted' ||
+          fail "$id has Status: accepted but its Experiential verification field does not itself state accepted"
+        note_path="$(printf '%s\n' "$exp" | grep -oE 'docs/agent/reviews/[A-Za-z0-9._-]+\.md' | head -1)"
+        if [ -z "$note_path" ]; then
+          fail "$id is accepted but its Experiential verification field does not cite a review note (docs/agent/reviews/*.md)"
+        elif [ ! -f "$note_path" ]; then
+          fail "$id cites review note '$note_path' but that file does not exist"
+        fi
+        ;;
+    esac
+  done
+else
+  fail "$as_ledger not found — run kit-sync.sh"
+fi
+
+# ------------------------------------------------ 5b. ensemble registry existence
+# Existence-only — like CONCEPTUAL_MODEL.md, this registry carries no
+# closure semantics to lint; only its presence matters mechanically.
+ensembles="docs/agent/ensembles.md"
+[ -f "$ensembles" ] || fail "$ensembles not found — run kit-sync.sh"
+
 # -------------------------------------------------------------------- result
 if [ "$fail_count" -gt 0 ]; then
   echo "check-drift: $fail_count issue(s) found." >&2
