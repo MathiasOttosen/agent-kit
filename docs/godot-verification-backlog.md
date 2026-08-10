@@ -45,8 +45,8 @@ once an A/A diff of the same states has established what "no change" measures.
 This is the visual analogue of the kit's existing insistence that mechanical
 verification compare *named* failures rather than failure counts.
 
-### [GV-2] Noise-floor calibration as a required step, not an optional one
-- **Status:** candidate
+### [GV-2] Eliminate capture noise rather than calibrating around it
+- **Status:** candidate — **revised 2026-08-10, see the update at the end**
 - **Class:** verification
 - **Origin:** The Pattern, 2026-08-10
 - **Portability:** high — any project whose scenes animate, which is most games
@@ -60,6 +60,27 @@ ones. The working answer was a two-tier threshold, derived from measurement.
 Also worth carrying: the noise floor is **engine-version-specific**. 4.7.1's
 own run-to-run variance was materially higher than 4.6.1's on the same states,
 so a floor measured before an upgrade cannot be assumed valid after it.
+
+**Revision, 2026-08-10 — measure the floor, then go remove it.** Everything
+above is still the right *first* move: you cannot know what to fix until you
+have measured. But treating the resulting floor as permanent was wrong. The
+noise had exactly two sources, and both are removable:
+
+1. **Variable frame delta** → `--fixed-fps 60` (`[GV-3]`). Cut it ~15×.
+2. **Unseeded RNG** → seed the global RNG in the capture harness. This was the
+   larger remaining share, and the less obvious one: it was driving a
+   *particle/sparkle* effect and a *colour* selection, neither of which looks
+   like "randomness" when you are staring at a timing problem.
+
+With both applied, all 9 capture states in The Pattern diff at **exactly
+0.0000%** across repeat runs. The two-tier threshold was deleted and the
+instrument now runs at `--threshold=0.0`, where any non-zero result is signal.
+
+The general form: **a tolerance threshold is a debt, not a solution.** Every
+unit of tolerance is a real change the harness can no longer see — the
+project's own hook had been telling agents to accept up to 0.10% drift on its
+most detailed screen. Seed the RNG in the *capture harness*, not the game, so
+gameplay randomness is untouched.
 
 ### [GV-3] `--fixed-fps N` for deterministic captures
 - **Status:** candidate
