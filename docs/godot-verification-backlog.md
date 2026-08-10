@@ -198,6 +198,49 @@ only knowable because a clean-status control was recorded first. The
 generalisable step is cheap: capture `git -C <other repo> status` before and
 after any engine-level operation on a project with symlinked dependencies.
 
+### [GV-11] Verify engine defaults empirically; migration guides are hypotheses
+- **Status:** candidate
+- **Class:** engine-interaction
+- **Origin:** The Pattern, 2026-08-10
+- **Portability:** high — applies to every engine upgrade
+
+The official 4.7 migration guide's "Changed Defaults" table states Window
+Stretch `mode`/`aspect` move from `disabled`/`keep` to `canvas_items`/`expand`.
+That is **not** what 4.7.1 ships: probing both engines directly shows
+`mode=disabled`, `aspect=keep` on each. Nothing changed.
+
+This drove a whole high-severity risk item and a defensive code change that
+turned out to be a no-op. The cost was low only because the pin was harmless;
+the same misplaced confidence on a behavioural default could have produced a
+real bug hunt in the wrong place.
+
+**The cheap check:** a throwaway project plus
+`ProjectSettings.property_get_revert("<setting>")` under each engine binary
+settles any defaults question in about a minute. A second tell arrives for
+free — Godot only persists non-default values, so if the editor *strips* a
+setting you pinned, that setting is at its default.
+
+Kit implication: for engine upgrades, treat the migration guide as a list of
+things to *test*, not a list of things that are true.
+
+### [GV-12] Verify exports by running them, not by building them
+- **Status:** candidate
+- **Class:** verification
+- **Origin:** The Pattern, 2026-08-10
+- **Portability:** high — strongest for Web, useful for every platform
+
+An export exiting 0 with a full artifact set proves the exporter ran, not that
+the game works. For the 4.7.1 Web export the stronger check cost only a few
+minutes: serve the output over a local HTTP server that sets
+`Cross-Origin-Opener-Policy: same-origin` and
+`Cross-Origin-Embedder-Policy: require-corp` (Godot 4 web builds need
+cross-origin isolation when threads are enabled), load it in a browser, confirm
+the first screen renders, check the console is clean, then drive one input and
+confirm the screen changes.
+
+That last step is what separates "it painted something" from "it runs". Worth
+being a standard done-criterion wherever a project ships a web build.
+
 ### [GV-10] Verification-class discipline held up under a real upgrade
 - **Status:** observed
 - **Class:** verification
